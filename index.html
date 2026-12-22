@@ -31,7 +31,7 @@ h1{font-size:32px;line-height:1.05}h2{font-size:19px;margin:26px 0 10px;display:
 .road .num{font-size:44px;font-weight:700;line-height:1}
 .road .flag{font-size:30px;color:var(--lime)}
 .weeks{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;margin:16px 0 6px;position:relative}
-.weeks i{height:22px;border-radius:4px;opacity:.28}.weeks i.done{opacity:1}.weeks i.now{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.weeks i{height:22px;border-radius:4px;opacity:.28}.weeks i.done{opacity:1}.weeks b{position:absolute;top:-17px;font-size:14px;color:var(--ink);transform:translateX(2px)}.road{padding-top:16px}.weeks i.now{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
 .phases{display:grid;grid-template-columns:4fr 4fr 6fr 4fr;gap:3px;font-size:12px;color:var(--mute)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .stat{display:flex;flex-direction:column;gap:2px}.stat .num{font-size:24px;font-weight:700}
@@ -73,9 +73,10 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 <section id="v-today">
   <div class="top"><div><div class="mute small" id="today-date"></div><h1>Aujourd'hui</h1></div></div>
   <div class="card road">
-    <div class="row"><div><div class="mute small">NTMF 42 km · 990 m D+ · 25 avril</div><div class="num" id="race-left"></div></div><i class="ph-fill ph-flag-checkered flag" aria-hidden="true"></i></div>
+    <div class="row"><div><div class="mute small" id="race-sub"></div><div class="num" id="race-left"></div></div><i class="ph-fill ph-flag-checkered flag" aria-hidden="true"></i></div>
     <div class="weeks" id="weeks-track" role="img" aria-label="Avancement de la préparation"></div>
     <div class="phases"><span>Reprise</span><span>Dévelop.</span><span>Spécifique</span><span>Affûtage</span></div>
+    <div class="row small" style="margin-top:10px"><span class="mute" id="race-then"></span><span class="mute"><i class="ph-fill ph-flag" aria-hidden="true"></i> = course</span></div>
   </div>
   <div class="card"><div class="row"><span class="mute small">État de forme</span><span class="mute small" id="form-date"></span></div><div class="stats" id="stats"></div></div>
   <div id="last"></div>
@@ -102,7 +103,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 <nav aria-label="Écrans"><a href="#today"><i class="ph ph-sun-horizon" aria-hidden="true"></i>Aujourd'hui</a><a href="#plan"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Plan</a><a href="#forme"><i class="ph ph-chart-line-up" aria-hidden="true"></i>Forme</a></nav>
 <script>
 {
-const KIND={run:['var(--lime)','ph-person-simple-run','Endurance'],quality:['var(--orange)','ph-lightning','Qualité'],strength:['var(--gold)','ph-barbell','Renfo']};
+const KIND={run:['var(--lime)','ph-person-simple-run','Endurance'],quality:['var(--orange)','ph-lightning','Qualité'],strength:['var(--gold)','ph-barbell','Renfo'],race:['var(--ink)','ph-flag-checkered','Course']};
 const ZC=['','var(--z1)','var(--lime)','var(--gold)','#FF9A5C','var(--red)'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RACE=new Date(2027,3,25),START=new Date(2026,11,21),KIDS0=new Date(2026,11,25);
@@ -137,11 +138,15 @@ new ResizeObserver(drawCtl).observe(document.getElementById('ctl-chart'));
 
 function render(d){DATA=d;
   const ses=(d.sessions||[]).map(x=>({...x,endMs:Date.parse(x.end)})).filter(x=>!x.done&&x.endMs>Date.now()).sort((a,b)=>a.endMs-b.endMs);
-  const left=diff(RACE,today);
-  document.getElementById('today-date').textContent=fmt(today,{weekday:'long',day:'numeric',month:'long'});
-  document.getElementById('race-left').textContent=left>0?'J-'+left:left===0?'Jour J':'Couru';
+    document.getElementById('today-date').textContent=fmt(today,{weekday:'long',day:'numeric',month:'long'});
+  const races=(d.races||[{full:'NTMF 42 km',day:'2027-04-25',goal:'990 m D+'}]).map(r=>({...r,dt:parseDay(r.day)})),nx=races.find(r=>diff(r.dt,today)>=0)||races.at(-1),lf=diff(nx.dt,today);
+  document.getElementById('race-left').textContent=lf>0?'J-'+lf:lf===0?'Jour J':'Couru';
+  document.getElementById('race-sub').textContent=nx.full+' · '+fmt(nx.dt,{day:'numeric',month:'long'})+(nx.hm?' · '+nx.hm:'')+' · '+nx.goal;
+  const after=races.filter(r=>r!==nx&&diff(r.dt,today)>0);
+  document.getElementById('race-then').textContent=after.length?'Puis '+after.map(r=>r.full+' · J-'+diff(r.dt,today)).join(', '):'';
   const PH=['var(--lime)','var(--olive)','var(--orange)','var(--gold)'];
-  document.getElementById('weeks-track').innerHTML=[...Array(18)].map((_,i)=>{const p=i<4?0:i<8?1:i<14?2:3;return `<i class="${i+1<wk?'done':i+1===wk?'now':''}" style="background:${PH[p]}"></i>`}).join('');
+  document.getElementById('weeks-track').innerHTML=[...Array(18)].map((_,i)=>{const p=i<4?0:i<8?1:i<14?2:3;return `<i class="${i+1<wk?'done':i+1===wk?'now':''}" style="background:${PH[p]}"></i>`}).join('')+
+    races.map(r=>{const w=Math.floor(diff(r.dt,START)/7);return w>=0&&w<18?`<b style="left:calc(${w}*100%/18)" aria-hidden="true"><i class="ph-fill ph-flag"></i></b>`:''}).join('');
   const f=d.form||{},sg=v=>v==null?'–':v>0?'+'+v:v<0?'−'+(-v):'0';
   document.getElementById('form-date').textContent=f.day?'au '+fmt(parseDay(f.day),{day:'numeric',month:'short'}):'';
   document.getElementById('stats').innerHTML=[['ph-pulse','Forme',sg(f.tsb)],['ph-mountains','Condition',f.ctl??'–'],['ph-heartbeat','VFC',f.hrv??'–'],['ph-heart','FC repos',f.rhr??'–']].map(([i,l,v])=>`<div class="stat"><span class="mute small"><i class="ph ${i}" aria-hidden="true"></i>${l}</span><span class="num">${esc(v)}</span></div>`).join('');
@@ -160,7 +165,7 @@ function render(d){DATA=d;
   const byDay={};for(const x of d.sessions||[])(byDay[x.day]??=[]).push(x);
   const key=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   let html='';
-  for(let w=0;w<3;w++){const days=[...Array(7)].map((_,i)=>{const t=new Date(mon);t.setDate(mon.getDate()+w*7+i);return t});
+  for(let w=0;w<6;w++){const days=[...Array(7)].map((_,i)=>{const t=new Date(mon);t.setDate(mon.getDate()+w*7+i);return t});
     html+=`<h2>${fmt(days[0],{day:'numeric',month:'short'})} – ${fmt(days[6],{day:'numeric',month:'short'})}</h2><div class="week">`+
     days.map(t=>{const xs=byDay[key(t)]||[],k=withKids(t)&&t.getDay()!==1,c=xs[0]&&KIND[xs[0].kind],dn=xs[0]?.done;
       return `<div class="cell ${k&&!xs.length?'off':''} ${dn?'done':''}" ${c&&!dn?`style="background:${c[0]};color:#0E1111"`:''}>${dn?'<i class="ph-fill ph-check-circle" style="color:var(--lime)" aria-label="Faite"></i>':''}<span>${fmt(t,{weekday:'narrow'})} ${t.getDate()}</span>${xs.map(x=>`<i class="ph-bold ${KIND[x.kind][1]}" aria-label="${KIND[x.kind][2]}"></i><b>${esc(x.name)}</b><span>${esc(x.hm)}</span>`).join('')}${k&&!xs.length?'<i class="ph ph-baby-carriage" aria-label="Avec les enfants"></i>':''}</div>`}).join('')+'</div>'}
