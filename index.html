@@ -43,6 +43,10 @@ h1{font-size:32px;line-height:1.05}h2{font-size:19px;margin:26px 0 10px;display:
 .prof div{border-radius:3px 3px 1px 1px}
 .zl{display:flex;flex-wrap:wrap;gap:10px;font-size:12px}.zl span{display:flex;align-items:center;gap:4px}.zl i{width:10px;height:10px;border-radius:3px}
 .list{display:flex;flex-direction:column;gap:8px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.facts div{display:flex;flex-direction:column;gap:2px}.facts .num{font-size:20px;font-weight:700}
+.zbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:14px 0 6px;gap:2px}
+.cell.done{background:var(--card);outline:2px solid var(--lime);outline-offset:-2px;color:var(--ink)}
 .item{background:var(--card);border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center}
 .item b{font-weight:600;display:block}
 .mini{display:flex;align-items:flex-end;gap:1px;height:22px;width:56px;flex:none}.mini div{border-radius:1px}
@@ -74,6 +78,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
     <div class="phases"><span>Reprise</span><span>Dévelop.</span><span>Spécifique</span><span>Affûtage</span></div>
   </div>
   <div class="card"><div class="row"><span class="mute small">État de forme</span><span class="mute small" id="form-date"></span></div><div class="stats" id="stats"></div></div>
+  <div id="last"></div>
   <div id="next"></div>
   <h2><i class="ph ph-calendar-dots" aria-hidden="true"></i>À venir</h2>
   <div class="list" id="upcoming"></div>
@@ -88,7 +93,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
   <div class="card"><div class="row"><b>Condition (CTL)</b><span class="mute small">13 dernières semaines</span></div>
     <div class="row" style="justify-content:flex-start;align-items:baseline;margin-top:6px"><span class="num" style="font-size:34px;font-weight:700" id="ctl"></span><span class="small" style="color:var(--orange)" id="ctl-delta"></span></div>
     <svg id="ctl-chart" width="100%" height="150" role="img" aria-label="Courbe de la condition sur 13 semaines"></svg>
-    <p class="mute small" style="margin:6px 0 0">Ta charge moyenne sur 6 semaines. Elle doit remonter vers 45–50 d'ici mars.</p></div>
+    <p class="mute small" style="margin:6px 0 0">Ta charge moyenne sur 6 semaines. Elle doit remonter progressivement vers 35–40 d'ici mars.</p></div>
   <div class="card"><div class="row"><b>Km par semaine</b><span class="mute small">objectif phase 1 : 25–35</span></div><div class="bars" id="bars"></div><div class="blab" id="bar-labels"></div></div>
   <div class="card"><div class="row"><b>Zones FC</b><span class="mute small">seuil 169 · max 181</span></div><div class="band" id="band"></div><div class="row mute small" id="band-lab"></div></div>
   <p class="mute small" id="updated"></p>
@@ -119,11 +124,11 @@ addEventListener('hashchange',show);
 
 let DATA={};
 function drawCtl(){const svg=document.getElementById('ctl-chart'),h=DATA.ctlHist||[];if(!h.length||!svg.clientWidth)return;
-  const W=svg.clientWidth,H=150,p={l:26,r:10,t:10,b:22},lo=20,hi=50;
+  const W=svg.clientWidth,H=150,p={l:26,r:10,t:10,b:22},vs=h.map(d=>d.v),lo=Math.floor((Math.min(...vs)-2)/5)*5,hi=Math.ceil((Math.max(...vs)+2)/5)*5;
   const x=i=>p.l+i*(W-p.l-p.r)/(h.length-1),y=v=>p.t+(hi-v)/(hi-lo)*(H-p.t-p.b);
   const pts=h.map((d,i)=>[x(i),y(d.v)]),line=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join('');
   let g='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8F25A" stop-opacity=".35"/><stop offset="1" stop-color="#C8F25A" stop-opacity="0"/></linearGradient></defs>';
-  for(const v of[20,30,40,50])g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="#2A3030"/><text x="0" y="${y(v)+4}">${v}</text>`;
+  for(let v=lo;v<=hi;v+=5)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="#2A3030"/><text x="0" y="${y(v)+4}">${v}</text>`;
   g+=`<path d="${line}L${pts.at(-1)[0]},${H-p.b}L${pts[0][0]},${H-p.b}Z" fill="url(#ga)"/><path d="${line}" fill="none" stroke="#C8F25A" stroke-width="2.5" stroke-linejoin="round"/>`;
   g+=`<circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="5" fill="#C8F25A" stroke="#181C1C" stroke-width="2"/>`;
   g+=`<text x="${p.l}" y="${H-4}">${esc(fmt(parseDay(h[0].d),{day:'numeric',month:'short'}))}</text><text x="${W-p.r}" y="${H-4}" text-anchor="end">${esc(fmt(parseDay(h.at(-1).d),{day:'numeric',month:'short'}))}</text>`;
@@ -131,7 +136,7 @@ function drawCtl(){const svg=document.getElementById('ctl-chart'),h=DATA.ctlHist
 new ResizeObserver(drawCtl).observe(document.getElementById('ctl-chart'));
 
 function render(d){DATA=d;
-  const ses=(d.sessions||[]).map(x=>({...x,endMs:Date.parse(x.end)})).filter(x=>x.endMs>Date.now()).sort((a,b)=>a.endMs-b.endMs);
+  const ses=(d.sessions||[]).map(x=>({...x,endMs:Date.parse(x.end)})).filter(x=>!x.done&&x.endMs>Date.now()).sort((a,b)=>a.endMs-b.endMs);
   const left=diff(RACE,today);
   document.getElementById('today-date').textContent=fmt(today,{weekday:'long',day:'numeric',month:'long'});
   document.getElementById('race-left').textContent=left>0?'J-'+left:left===0?'Jour J':'Couru';
@@ -140,6 +145,11 @@ function render(d){DATA=d;
   const f=d.form||{},sg=v=>v==null?'–':v>0?'+'+v:v<0?'−'+(-v):'0';
   document.getElementById('form-date').textContent=f.day?'au '+fmt(parseDay(f.day),{day:'numeric',month:'short'}):'';
   document.getElementById('stats').innerHTML=[['ph-pulse','Forme',sg(f.tsb)],['ph-mountains','Condition',f.ctl??'–'],['ph-heartbeat','VFC',f.hrv??'–'],['ph-heart','FC repos',f.rhr??'–']].map(([i,l,v])=>`<div class="stat"><span class="mute small"><i class="ph ${i}" aria-hidden="true"></i>${l}</span><span class="num">${esc(v)}</span></div>`).join('');
+  const L=d.lastRun;
+  document.getElementById('last').innerHTML=L?`<div class="card"><div class="row"><span class="mute small">Dernière sortie · ${esc(fmt(parseDay(L.day),{weekday:'short',day:'numeric',month:'short'}))} · ${esc(L.hm)}</span><i class="ph-fill ph-check-circle" style="color:var(--lime);font-size:20px" aria-label="Faite"></i></div><b>${esc(L.name)}</b>
+    <div class="facts">${[['ph-path','Distance',String(L.km).replace('.',',')+' km'],['ph-timer','Allure',esc(L.pace)+'/km'],['ph-heartbeat','FC moy.',esc(L.hr)],['ph-mountains','D+',esc(L.dplus)+' m']].map(([i,l,v])=>`<div><span class="mute small"><i class="ph ${i}" aria-hidden="true"></i> ${l}</span><span class="num">${v}</span></div>`).join('')}</div>
+    <div class="zbar" role="img" aria-label="Temps passé par zone">${(L.zones||[]).map((m,i)=>m?`<div style="flex:${m};background:${ZC[i+1]}"></div>`:'').join('')}</div>
+    <div class="zl mute">${(L.zones||[]).map((m,i)=>m?`<span><i style="background:${ZC[i+1]}"></i>Z${i+1} · ${m} min</span>`:'').join('')}</div></div>`:'';
   const it=ses[0];
   if(it){const k=KIND[it.kind]||KIND.run,st=it.steps;
     document.getElementById('next').innerHTML=`<div class="next" style="background:${k[0]}"><div class="row"><div><div class="small">Prochaine séance · ${when(it)}</div><div class="num">${esc(it.name)}</div><div>${dur(it.min)} · ${esc(it.info)}</div></div><i class="ph-bold ${k[1]} big" aria-label="${k[2]}"></i></div>`+
@@ -152,8 +162,8 @@ function render(d){DATA=d;
   let html='';
   for(let w=0;w<3;w++){const days=[...Array(7)].map((_,i)=>{const t=new Date(mon);t.setDate(mon.getDate()+w*7+i);return t});
     html+=`<h2>${fmt(days[0],{day:'numeric',month:'short'})} – ${fmt(days[6],{day:'numeric',month:'short'})}</h2><div class="week">`+
-    days.map(t=>{const xs=byDay[key(t)]||[],k=withKids(t)&&t.getDay()!==1,c=xs[0]&&KIND[xs[0].kind];
-      return `<div class="cell ${k&&!xs.length?'off':''}" ${c?`style="background:${c[0]};color:#0E1111"`:''}><span>${fmt(t,{weekday:'narrow'})} ${t.getDate()}</span>${xs.map(x=>`<i class="ph-bold ${KIND[x.kind][1]}" aria-label="${KIND[x.kind][2]}"></i><b>${esc(x.name)}</b><span>${esc(x.hm)}</span>`).join('')}${k&&!xs.length?'<i class="ph ph-baby-carriage" aria-label="Avec les enfants"></i>':''}</div>`}).join('')+'</div>'}
+    days.map(t=>{const xs=byDay[key(t)]||[],k=withKids(t)&&t.getDay()!==1,c=xs[0]&&KIND[xs[0].kind],dn=xs[0]?.done;
+      return `<div class="cell ${k&&!xs.length?'off':''} ${dn?'done':''}" ${c&&!dn?`style="background:${c[0]};color:#0E1111"`:''}>${dn?'<i class="ph-fill ph-check-circle" style="color:var(--lime)" aria-label="Faite"></i>':''}<span>${fmt(t,{weekday:'narrow'})} ${t.getDate()}</span>${xs.map(x=>`<i class="ph-bold ${KIND[x.kind][1]}" aria-label="${KIND[x.kind][2]}"></i><b>${esc(x.name)}</b><span>${esc(x.hm)}</span>`).join('')}${k&&!xs.length?'<i class="ph ph-baby-carriage" aria-label="Avec les enfants"></i>':''}</div>`}).join('')+'</div>'}
   document.getElementById('weeks').innerHTML=html;
   const h=d.ctlHist||[];document.getElementById('ctl').textContent=f.ctl??'–';
   if(h.length>1){const dl=h.at(-1).v-h[0].v;document.getElementById('ctl-delta').textContent=(dl<0?'−'+(-dl):'+'+dl)+' depuis '+fmt(parseDay(h[0].d),{day:'numeric',month:'short'})}
