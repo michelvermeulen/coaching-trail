@@ -1,10 +1,10 @@
 {
- "at": "2026-12-22T06:58:00Z",
+ "at": "2026-12-24T02:15:00Z",
  "form": {
-  "day": "2026-12-22",
-  "tsb": -16,
+  "day": "2026-12-24",
+  "tsb": -12,
   "ctl": 18,
-  "hrv": 54,
+  "hrv": 52,
   "rhr": 58
  },
  "km": [
@@ -76,7 +76,9 @@
    "name": "Renfo trail",
    "min": 30,
    "info": "Gainage, fentes, mollets",
-   "kind": "strength"
+   "kind": "strength",
+   "done": true,
+   "actual": "Fait sans montre (saisie manuelle)"
   },
   {
    "day": "2026-12-24",
@@ -787,7 +789,7 @@
    "v": 15
   },
   {
-   "d": "2026-12-22",
+   "d": "2026-12-24",
    "v": 18
   }
  ],
