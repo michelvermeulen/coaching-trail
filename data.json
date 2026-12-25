@@ -95,7 +95,14 @@
      "detail": "5 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 5,
+    "kmMax": 8,
+    "ascentMin": 0,
+    "note": "Boucle facile, plutôt plate"
+   }
   },
   {
    "day": "2026-12-23",
@@ -254,7 +261,14 @@
      "detail": "5 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 5,
+    "kmMax": 8,
+    "ascentMin": 0,
+    "note": "Boucle facile, plutôt plate"
+   }
   },
   {
    "day": "2026-12-28",
@@ -309,7 +323,14 @@
      "detail": "5 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 10,
+    "kmMin": 8,
+    "kmMax": 11,
+    "ascentMin": 100,
+    "note": "Boucle trail avec du dénivelé"
+   }
   },
   {
    "day": "2027-01-01",
@@ -406,7 +427,14 @@
      "detail": "5 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 5,
+    "kmMax": 7,
+    "ascentMin": 0,
+    "note": "Boucle facile, plutôt plate"
+   }
   },
   {
    "day": "2027-01-03",
@@ -460,7 +488,14 @@
      "detail": "5 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 10,
+    "kmMin": 9,
+    "kmMax": 14,
+    "ascentMin": 200,
+    "note": "Boucle trail avec du dénivelé"
+   }
   },
   {
    "day": "2027-01-04",
@@ -579,7 +614,14 @@
      "detail": "10 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 5,
+    "kmMax": 8,
+    "ascentMin": 60,
+    "note": "Boucle avec une côte de 150 m environ (6–10 %)"
+   }
   },
   {
    "day": "2027-01-05",
@@ -632,7 +674,14 @@
      "detail": "5 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 5,
+    "kmMax": 8,
+    "ascentMin": 0,
+    "note": "Boucle facile, plutôt plate"
+   }
   },
   {
    "day": "2027-01-06",
@@ -754,7 +803,14 @@
      "detail": "10 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 7,
+    "kmMax": 10,
+    "ascentMin": 0,
+    "note": "Boucle plate et roulante pour tenir l'allure"
+   }
   },
   {
    "day": "2027-01-11",
@@ -849,7 +905,14 @@
      "detail": "10 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 8,
+    "kmMax": 12,
+    "ascentMin": 0,
+    "note": "Boucle plate et roulante pour tenir l'allure"
+   }
   },
   {
    "day": "2027-01-15",
@@ -946,7 +1009,14 @@
      "detail": "5 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 5,
+    "kmMax": 7,
+    "ascentMin": 0,
+    "note": "Boucle facile, plutôt plate"
+   }
   },
   {
    "day": "2027-01-17",
@@ -1000,7 +1070,14 @@
      "detail": "5 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 10,
+    "kmMin": 11,
+    "kmMax": 16,
+    "ascentMin": 250,
+    "note": "Boucle trail avec du dénivelé"
+   }
   },
   {
    "day": "2027-01-18",
@@ -1054,7 +1131,14 @@
      "detail": "5 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 10,
+    "kmMin": 5,
+    "kmMax": 8,
+    "ascentMin": 50,
+    "note": "Boucle trail avec du dénivelé"
+   }
   },
   {
    "day": "2027-01-19",
@@ -1107,7 +1191,14 @@
      "detail": "5 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 5,
+    "kmMax": 8,
+    "ascentMin": 0,
+    "note": "Boucle facile, plutôt plate"
+   }
   },
   {
    "day": "2027-01-20",
@@ -1230,7 +1321,14 @@
      "detail": "10 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 9,
+    "kmMax": 13,
+    "ascentMin": 0,
+    "note": "Boucle plate et roulante pour tenir l'allure"
+   }
   },
   {
    "day": "2027-01-25",
@@ -1301,7 +1399,14 @@
      "detail": "10 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 8,
+    "kmMax": 12,
+    "ascentMin": 0,
+    "note": "Boucle plate et roulante pour tenir l'allure"
+   }
   },
   {
    "day": "2027-01-29",
@@ -1395,7 +1500,14 @@
      "detail": "2 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 4,
+    "kmMax": 6,
+    "ascentMin": 0,
+    "note": "Boucle facile, plutôt plate"
+   }
   },
   {
    "day": "2027-01-31",
@@ -1476,7 +1588,14 @@
      "detail": "35 min",
      "target": "Z1 · < 143 bpm"
     }
-   ]
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 4,
+    "kmMax": 6,
+    "ascentMin": 0,
+    "note": "Boucle facile, plutôt plate"
+   }
   }
  ],
  "ctlHist": [
