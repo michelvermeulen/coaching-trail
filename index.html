@@ -63,6 +63,25 @@ svg text{fill:var(--mute);font-size:11px;font-family:Inter,sans-serif}
 .blab{display:flex;gap:8px;margin-top:6px}.blab span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
 .band{display:flex;height:28px;border-radius:8px;overflow:hidden;margin:14px 0 4px}
 .band div{display:grid;place-items:center;font-size:12px;font-weight:600;color:#0E1111}
+.tap{cursor:pointer;border:0;font:inherit;appearance:none;-webkit-appearance:none;margin:0}button.next{display:block;width:100%;text-align:left}button.cell{width:100%;color:var(--ink)}.tap:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:14px}
+button.item{width:100%;text-align:left;font:inherit;color:inherit;border:0}
+.item .ph-caret-right{color:var(--mute);font-size:16px}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:600;font-size:14px}
+.sheet{position:fixed;inset:0;background:#000A;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet[hidden]{display:none}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.panel h3{font-family:'Space Grotesk',sans-serif;font-size:26px;line-height:1.1;margin:6px 0 4px}
+.panel h4{font-size:13px;color:var(--mute);font-weight:600;margin:22px 0 8px;display:flex;align-items:center;gap:6px}
+.panel .goal{background:var(--card);border-radius:14px;padding:14px;font-size:17px;font-weight:600;margin-top:14px;display:flex;gap:10px}
+.panel .goal i{color:var(--lime);font-size:22px;flex:none}
+.blk{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.blk:last-child{border-bottom:0}.blk i{width:12px;height:100%;min-height:36px;border-radius:4px}
+.blk b{display:block}.blk span{font-size:14px;color:var(--mute)}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:6px 0}
+.ok{list-style:none;padding:0!important}.ok li{display:flex;gap:8px}.ok li i{color:var(--lime);margin-top:3px}
+.close{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--card);font-size:20px}
+.close:focus-visible{outline:2px solid var(--lime)}
+.done-tag{display:inline-flex;align-items:center;gap:6px;background:#C8F25A22;color:var(--lime);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;margin-top:8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px calc(10px + env(safe-area-inset-bottom))}
 nav a{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
 nav a i{font-size:22px}
@@ -100,6 +119,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
   <p class="mute small" id="updated"></p>
 </section>
 </main>
+<div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sh-title" id="panel"></div></div>
 <nav aria-label="Écrans"><a href="#today"><i class="ph ph-sun-horizon" aria-hidden="true"></i>Aujourd'hui</a><a href="#plan"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Plan</a><a href="#forme"><i class="ph ph-chart-line-up" aria-hidden="true"></i>Forme</a></nav>
 <script>
 {
@@ -136,8 +156,25 @@ function drawCtl(){const svg=document.getElementById('ctl-chart'),h=DATA.ctlHist
   svg.innerHTML=g}
 new ResizeObserver(drawCtl).observe(document.getElementById('ctl-chart'));
 
-function render(d){DATA=d;
-  const ses=(d.sessions||[]).map(x=>({...x,endMs:Date.parse(x.end)})).filter(x=>!x.done&&x.endMs>Date.now()).sort((a,b)=>a.endMs-b.endMs);
+const ZONEC=t=>{const m=/Z(\d)/.exec(t||'');return m?ZC[+m[1]]:'var(--olive)'};
+let SES=[],LAST=null;
+function openS(i){const x=SES[i];if(!x)return;const k=KIND[x.kind]||KIND.run;LAST=document.activeElement;
+  document.getElementById('panel').innerHTML=`<div class="row"><span class="ic" style="background:${k[0]}22;color:${k[0]}"><i class="ph-bold ${k[1]}" aria-hidden="true"></i></span><button class="close" id="sh-close" aria-label="Fermer"><i class="ph ph-x"></i></button></div>
+  <h3 id="sh-title">${esc(x.name)}</h3><div class="mute">${esc(fmt(parseDay(x.day),{weekday:'long',day:'numeric',month:'long'}))} · ${esc(x.hm)} · ${dur(x.min)} · ${k[2]}</div>
+  ${x.done?`<div class="done-tag"><i class="ph-fill ph-check-circle"></i>Faite${x.actual?' · '+esc(x.actual):''}</div>`:''}
+  ${x.goal?`<div class="goal"><i class="ph-fill ph-target" aria-hidden="true"></i><span>${esc(x.goal)}</span></div>`:''}
+  ${x.steps?'<h4><i class="ph ph-chart-bar"></i>Profil d\'intensité</h4>'+prof(x.steps,'prof',52):''}
+  ${x.blocks?'<h4><i class="ph ph-list-numbers"></i>Déroulé</h4>'+x.blocks.map(b=>`<div class="blk"><i style="background:${ZONEC(b.target)}"></i><div><b>${esc(b.label)} · ${esc(b.detail)}</b><span>${esc(b.target)}</span></div></div>`).join(''):''}
+  ${x.why?'<h4><i class="ph ph-lightbulb"></i>Pourquoi cette séance</h4><p style="margin:0">'+esc(x.why)+'</p>':''}
+  ${x.how?'<h4><i class="ph ph-footprints"></i>Comment la réussir</h4><ul>'+x.how.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>':''}
+  ${x.success?'<h4><i class="ph ph-flag-checkered"></i>C\'est réussi si</h4><ul class="ok">'+x.success.map(h=>'<li><i class="ph-bold ph-check"></i><span>'+esc(h)+'</span></li>').join('')+'</ul>':''}`;
+  const sh=document.getElementById('sheet');sh.hidden=false;document.body.style.overflow='hidden';document.getElementById('sh-close').focus()}
+function closeS(){document.getElementById('sheet').hidden=true;document.body.style.overflow='';LAST?.focus?.()}
+document.getElementById('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('#sh-close'))closeS()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('sheet').hidden)closeS()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t)openS(+t.dataset.s)});
+function render(d){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
+  const ses=SES.map(x=>({...x,endMs:Date.parse(x.end)})).filter(x=>!x.done&&x.endMs>Date.now()).sort((a,b)=>a.endMs-b.endMs);
     document.getElementById('today-date').textContent=fmt(today,{weekday:'long',day:'numeric',month:'long'});
   const races=(d.races||[{full:'NTMF 42 km',day:'2027-04-25',goal:'990 m D+'}]).map(r=>({...r,dt:parseDay(r.day)})),nx=races.find(r=>diff(r.dt,today)>=0)||races.at(-1),lf=diff(nx.dt,today);
   document.getElementById('race-left').textContent=lf>0?'J-'+lf:lf===0?'Jour J':'Couru';
@@ -157,18 +194,18 @@ function render(d){DATA=d;
     <div class="zl mute">${(L.zones||[]).map((m,i)=>m?`<span><i style="background:${ZC[i+1]}"></i>Z${i+1} · ${m} min</span>`:'').join('')}</div></div>`:'';
   const it=ses[0];
   if(it){const k=KIND[it.kind]||KIND.run,st=it.steps;
-    document.getElementById('next').innerHTML=`<div class="next" style="background:${k[0]}"><div class="row"><div><div class="small">Prochaine séance · ${when(it)}</div><div class="num">${esc(it.name)}</div><div>${dur(it.min)} · ${esc(it.info)}</div></div><i class="ph-bold ${k[1]} big" aria-label="${k[2]}"></i></div>`+
-    (st?prof(st,'prof',52)+'<div class="zl">'+[1,2,3,4,5].filter(z=>st.some(s=>s[1]===z)).map(z=>`<span><i style="background:${ZC[z]}"></i>Z${z}</span>`).join('')+'</div>':'<div class="small" style="margin-top:10px">Circuit ×3 : squats, fentes, montées de marche, mollets, gainage, pont fessier.</div>')+'</div>'}
+    document.getElementById('next').innerHTML=`<button class="tap next" data-s="${it.i}" style="background:${k[0]};width:100%" aria-label="Voir le détail : ${esc(it.name)}"><div class="row"><div><div class="small">Prochaine séance · ${when(it)}</div><div class="num">${esc(it.name)}</div><div>${dur(it.min)} · ${esc(it.info)}</div></div><i class="ph-bold ${k[1]} big" aria-label="${k[2]}"></i></div>`+
+    (st?prof(st,'prof',52)+'<div class="zl">'+[1,2,3,4,5].filter(z=>st.some(s=>s[1]===z)).map(z=>`<span><i style="background:${ZC[z]}"></i>Z${z}</span>`).join('')+'</div>':'<div class="small" style="margin-top:10px">Circuit ×3 : squats, fentes, montées de marche, mollets, gainage, pont fessier.</div>')+'<span class="more">Voir la séance <i class="ph-bold ph-caret-right"></i></span></button>'}
   else document.getElementById('next').innerHTML='<div class="card"><b>Bloc suivant bientôt</b><div class="mute small">Il arrive au prochain bilan du dimanche.</div></div>';
-  document.getElementById('upcoming').innerHTML=ses.slice(1,8).map(x=>{const k=KIND[x.kind]||KIND.run;return `<div class="item"><span class="ic" style="background:${k[0]}22;color:${k[0]}"><i class="ph-bold ${k[1]}" aria-label="${k[2]}"></i></span><div style="flex:1"><b>${esc(x.name)}</b><span class="mute small">${when(x)} · ${dur(x.min)}</span></div>${x.steps?prof(x.steps,'mini',22):''}</div>`}).join('')||'<p class="mute">Rien de prévu pour l\'instant.</p>';
+  document.getElementById('upcoming').innerHTML=ses.slice(1,8).map(x=>{const k=KIND[x.kind]||KIND.run;return `<button class="item tap" data-s="${x.i}"><span class="ic" style="background:${k[0]}22;color:${k[0]}"><i class="ph-bold ${k[1]}" aria-label="${k[2]}"></i></span><div style="flex:1"><b>${esc(x.name)}</b><span class="mute small">${when(x)} · ${dur(x.min)}</span></div>${x.steps?prof(x.steps,'mini',22):''}<i class="ph ph-caret-right" aria-hidden="true"></i></button>`}).join('')||'<p class="mute">Rien de prévu pour l\'instant.</p>';
   const mon=day0(today);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
   const byDay={};for(const x of d.sessions||[])(byDay[x.day]??=[]).push(x);
   const key=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   let html='';
   for(let w=0;w<6;w++){const days=[...Array(7)].map((_,i)=>{const t=new Date(mon);t.setDate(mon.getDate()+w*7+i);return t});
     html+=`<h2>${fmt(days[0],{day:'numeric',month:'short'})} – ${fmt(days[6],{day:'numeric',month:'short'})}</h2><div class="week">`+
-    days.map(t=>{const xs=byDay[key(t)]||[],k=withKids(t)&&t.getDay()!==1,c=xs[0]&&KIND[xs[0].kind],dn=xs[0]?.done;
-      return `<div class="cell ${k&&!xs.length?'off':''} ${dn?'done':''}" ${c&&!dn?`style="background:${c[0]};color:#0E1111"`:''}>${dn?'<i class="ph-fill ph-check-circle" style="color:var(--lime)" aria-label="Faite"></i>':''}<span>${fmt(t,{weekday:'narrow'})} ${t.getDate()}</span>${xs.map(x=>`<i class="ph-bold ${KIND[x.kind][1]}" aria-label="${KIND[x.kind][2]}"></i><b>${esc(x.name)}</b><span>${esc(x.hm)}</span>`).join('')}${k&&!xs.length?'<i class="ph ph-baby-carriage" aria-label="Avec les enfants"></i>':''}</div>`}).join('')+'</div>'}
+    days.map(t=>{const xs=(byDay[key(t)]||[]).map(x=>SES.find(y=>y.day===x.day&&y.name===x.name&&y.hm===x.hm)||x),k=withKids(t)&&t.getDay()!==1,c=xs[0]&&KIND[xs[0].kind],dn=xs[0]?.done;
+      const tag=xs.length?'button':'div';return `<${tag} class="cell ${xs.length?'tap':''} ${k&&!xs.length?'off':''} ${dn?'done':''}" ${xs.length?`data-s="${xs[0].i}" aria-label="${esc(xs[0].name)}"`:''} ${c&&!dn?`style="background:${c[0]};color:#0E1111"`:''}>${dn?'<i class="ph-fill ph-check-circle" style="color:var(--lime)" aria-label="Faite"></i>':''}<span>${fmt(t,{weekday:'narrow'})} ${t.getDate()}</span>${xs.map(x=>`<i class="ph-bold ${KIND[x.kind][1]}" aria-label="${KIND[x.kind][2]}"></i><b>${esc(x.name)}</b><span>${esc(x.hm)}</span>`).join('')}${k&&!xs.length?'<i class="ph ph-baby-carriage" aria-label="Avec les enfants"></i>':''}</${tag}>`}).join('')+'</div>'}
   document.getElementById('weeks').innerHTML=html;
   const h=d.ctlHist||[];document.getElementById('ctl').textContent=f.ctl??'–';
   if(h.length>1){const dl=h.at(-1).v-h[0].v;document.getElementById('ctl-delta').textContent=(dl<0?'−'+(-dl):'+'+dl)+' depuis '+fmt(parseDay(h[0].d),{day:'numeric',month:'short'})}

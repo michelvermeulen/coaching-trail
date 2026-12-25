@@ -66,7 +66,36 @@
     ]
    ],
    "done": true,
-   "actual": "5,9 km · 7:42/km · FC moy. 146"
+   "actual": "5,9 km · 7:42/km · FC moy. 146",
+   "goal": "Récupérer de la sortie longue tout en entretenant l'endurance.",
+   "why": "Le lendemain ou surlendemain d'un gros effort, un footing très facile accélère la récupération mieux que le repos complet, en faisant circuler le sang dans les jambes.",
+   "how": [
+    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
+    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
+    "Tu dois pouvoir parler en phrases complètes du début à la fin."
+   ],
+   "success": [
+    "FC moyenne autour de 145 bpm",
+    "Moins de 5 min au-dessus de 150 bpm",
+    "Tu finis en te disant que tu aurais pu continuer"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Endurance",
+     "detail": "30 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
+   ]
   },
   {
    "day": "2026-12-23",
@@ -78,7 +107,41 @@
    "info": "Gainage, fentes, mollets",
    "kind": "strength",
    "done": true,
-   "actual": "Fait sans montre (saisie manuelle)"
+   "actual": "Fait sans montre (saisie manuelle)",
+   "goal": "Renforcer les muscles et les tendons qui encaissent le trail.",
+   "why": "Un corps plus fort protège des blessures (genoux, chevilles, tendons d'Achille) et tient mieux en descente. 30 minutes par semaine suffisent pour faire une vraie différence.",
+   "how": [
+    "Mouvements lents et contrôlés plutôt que rapides.",
+    "Genou aligné avec le pied sur les squats et les fentes.",
+    "Gainage : dos droit, respiration normale, sans bloquer."
+   ],
+   "success": [
+    "Les 3 tours sans perte de qualité",
+    "Ressenti autour de 5–6/10",
+    "Aucune douleur articulaire"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "5 min",
+     "target": "Mobilité chevilles, hanches, montées de genoux"
+    },
+    {
+     "label": "Circuit × 3",
+     "detail": "45 s d'effort / 15 s de transition",
+     "target": "Squats · fentes alternées · montées de marche · mollets sur une jambe · gainage face · gainage latéral · pont fessier une jambe · équilibre yeux fermés"
+    },
+    {
+     "label": "Récupération",
+     "detail": "1 min entre les tours",
+     "target": "Respiration calme"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Étirements doux mollets, quadriceps, fessiers"
+    }
+   ]
   },
   {
    "day": "2026-12-26",
@@ -150,6 +213,47 @@
      5,
      1
     ]
+   ],
+   "goal": "Endurance de base + travail de foulée.",
+   "why": "Les lignes droites apprennent à courir vite en restant relâché, sans fatigue. Elles améliorent l'efficacité de ta foulée, utile pour le 10 km comme pour les descentes en trail.",
+   "how": [
+    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
+    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
+    "Lignes droites sur du plat : accélère progressivement pendant 20 s jusqu'à « vite mais facile » (7–8/10), ce n'est pas un sprint.",
+    "Buste droit, petits pas rapides, épaules et mains relâchées.",
+    "Ta FC ne monte pas en 20 s : c'est normal, ne la regarde pas pendant les lignes droites."
+   ],
+   "success": [
+    "FC moyenne autour de 145 bpm sur la partie endurance",
+    "Lignes droites fluides du début à la fin",
+    "Tu finis frais"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Endurance",
+     "detail": "25 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Lignes droites × 6",
+     "detail": "20 s rapide et relâché",
+     "target": "7–8/10 de ressenti"
+    },
+    {
+     "label": "Récupération",
+     "detail": "1 min entre chaque",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -174,6 +278,37 @@
      5,
      1
     ]
+   ],
+   "goal": "Allonger la durée d'effort sur un terrain qui ressemble aux monts de Flandre.",
+   "why": "Les montées et descentes renforcent les cuisses et les mollets sans travailler à haute intensité. C'est une première étape vers le dénivelé du NTMF.",
+   "how": [
+    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
+    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
+    "Tu dois pouvoir parler en phrases complètes du début à la fin.",
+    "Marche active dans les côtes raides : en trail, c'est une technique, pas un échec.",
+    "En descente, petits pas rapides et regard loin devant."
+   ],
+   "success": [
+    "FC moyenne autour de 145 bpm",
+    "Moins de 5 min au-dessus de 150 bpm",
+    "Tu finis en te disant que tu aurais pu continuer"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Endurance",
+     "detail": "60 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -184,7 +319,41 @@
    "name": "Renfo trail",
    "min": 35,
    "info": "Gainage, fentes, mollets",
-   "kind": "strength"
+   "kind": "strength",
+   "goal": "Renforcer les muscles et les tendons qui encaissent le trail.",
+   "why": "Un corps plus fort protège des blessures (genoux, chevilles, tendons d'Achille) et tient mieux en descente. 30 minutes par semaine suffisent pour faire une vraie différence.",
+   "how": [
+    "Mouvements lents et contrôlés plutôt que rapides.",
+    "Genou aligné avec le pied sur les squats et les fentes.",
+    "Gainage : dos droit, respiration normale, sans bloquer."
+   ],
+   "success": [
+    "Les 3 tours sans perte de qualité",
+    "Ressenti autour de 5–6/10",
+    "Aucune douleur articulaire"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "5 min",
+     "target": "Mobilité chevilles, hanches, montées de genoux"
+    },
+    {
+     "label": "Circuit × 3",
+     "detail": "45 s d'effort / 15 s de transition",
+     "target": "Squats · fentes alternées · montées de marche · mollets sur une jambe · gainage face · gainage latéral · pont fessier une jambe · équilibre yeux fermés"
+    },
+    {
+     "label": "Récupération",
+     "detail": "1 min entre les tours",
+     "target": "Respiration calme"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Étirements doux mollets, quadriceps, fessiers"
+    }
+   ]
   },
   {
    "day": "2027-01-02",
@@ -208,6 +377,35 @@
      5,
      1
     ]
+   ],
+   "goal": "Construire ton endurance de base sans te fatiguer.",
+   "why": "C'est en restant vraiment facile que ton cœur et tes muscles apprennent à utiliser l'oxygène plus efficacement. C'est le socle de tout le reste, du 10 km au NTMF.",
+   "how": [
+    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
+    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
+    "Tu dois pouvoir parler en phrases complètes du début à la fin."
+   ],
+   "success": [
+    "FC moyenne autour de 145 bpm",
+    "Moins de 5 min au-dessus de 150 bpm",
+    "Tu finis en te disant que tu aurais pu continuer"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Endurance",
+     "detail": "25 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -232,6 +430,36 @@
      5,
      1
     ]
+   ],
+   "goal": "Habituer le corps aux longues durées et au dénivelé du NTMF.",
+   "why": "La sortie longue est la séance la plus importante de la préparation trail. Elle renforce l'endurance, les tendons et la tête, et t'apprend à gérer l'eau et l'alimentation.",
+   "how": [
+    "Choisis un parcours vallonné (Mont Noir, Mont des Cats, Mont Kemmel).",
+    "Marche active dans les montées raides, cours sur le plat et les descentes douces.",
+    "Bois toutes les 15–20 min, même sans soif. Au-delà de 1h15, prends quelque chose à manger.",
+    "Reste en Z2 même si l'allure te semble très lente."
+   ],
+   "success": [
+    "Durée prévue tenue sans craquer sur la fin",
+    "Moins de 10 % du temps au-dessus de 150 bpm (hors côtes très raides)",
+    "Pas de douleur articulaire le lendemain"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Sortie longue",
+     "detail": "75 min",
+     "target": "Z2 · 143–150 bpm · marche en côte"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -316,6 +544,41 @@
      10,
      1
     ]
+   ],
+   "goal": "Développer la puissance et la force des jambes en montée.",
+   "why": "Les côtes courtes et rapides renforcent les muscles et le cœur sans les chocs de la vitesse sur le plat. C'est le premier travail d'intensité de la préparation.",
+   "how": [
+    "Trouve une côte de 6 à 10 % d'environ 150 m.",
+    "Monte en 45 s avec un effort soutenu mais contrôlé (8/10) : pousse sur l'avant du pied, bras dynamiques.",
+    "Redescends en trottinant : c'est ta récupération.",
+    "Garde la même intensité sur les 8 répétitions."
+   ],
+   "success": [
+    "8 montées à intensité régulière",
+    "La 8e aussi bonne que la 1re",
+    "FC qui redescend sous 140 bpm en bas de côte"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "15 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Côtes × 8",
+     "detail": "45 s en montée",
+     "target": "Z5 · 168+ bpm · 8/10"
+    },
+    {
+     "label": "Récupération",
+     "detail": "Redescente en trottinant",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -340,6 +603,35 @@
      5,
      1
     ]
+   ],
+   "goal": "Construire ton endurance de base sans te fatiguer.",
+   "why": "C'est en restant vraiment facile que ton cœur et tes muscles apprennent à utiliser l'oxygène plus efficacement. C'est le socle de tout le reste, du 10 km au NTMF.",
+   "how": [
+    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
+    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
+    "Tu dois pouvoir parler en phrases complètes du début à la fin."
+   ],
+   "success": [
+    "FC moyenne autour de 145 bpm",
+    "Moins de 5 min au-dessus de 150 bpm",
+    "Tu finis en te disant que tu aurais pu continuer"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Endurance",
+     "detail": "30 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -350,7 +642,41 @@
    "name": "Renfo trail",
    "min": 35,
    "info": "Gainage, fentes, mollets",
-   "kind": "strength"
+   "kind": "strength",
+   "goal": "Renforcer les muscles et les tendons qui encaissent le trail.",
+   "why": "Un corps plus fort protège des blessures (genoux, chevilles, tendons d'Achille) et tient mieux en descente. 30 minutes par semaine suffisent pour faire une vraie différence.",
+   "how": [
+    "Mouvements lents et contrôlés plutôt que rapides.",
+    "Genou aligné avec le pied sur les squats et les fentes.",
+    "Gainage : dos droit, respiration normale, sans bloquer."
+   ],
+   "success": [
+    "Les 3 tours sans perte de qualité",
+    "Ressenti autour de 5–6/10",
+    "Aucune douleur articulaire"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "5 min",
+     "target": "Mobilité chevilles, hanches, montées de genoux"
+    },
+    {
+     "label": "Circuit × 3",
+     "detail": "45 s d'effort / 15 s de transition",
+     "target": "Squats · fentes alternées · montées de marche · mollets sur une jambe · gainage face · gainage latéral · pont fessier une jambe · équilibre yeux fermés"
+    },
+    {
+     "label": "Récupération",
+     "detail": "1 min entre les tours",
+     "target": "Respiration calme"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Étirements doux mollets, quadriceps, fessiers"
+    }
+   ]
   },
   {
    "day": "2027-01-07",
@@ -394,6 +720,40 @@
      10,
      1
     ]
+   ],
+   "goal": "Repousser ton seuil : tenir plus longtemps un effort soutenu.",
+   "why": "Le tempo apprend au corps à mieux gérer l'acide lactique. C'est ce qui permettra de tenir 5:50/km sur le 10 km et, plus tard, l'allure du semi.",
+   "how": [
+    "Effort « confortablement difficile » : tu peux dire quelques mots, pas faire des phrases.",
+    "Vise la Z3 (151–158 bpm), pas plus : si tu passes en Z4, ralentis.",
+    "2 min de trot entre les blocs."
+   ],
+   "success": [
+    "Les 3 blocs en Z3",
+    "Allure régulière d'un bloc à l'autre",
+    "Tu aurais pu faire un 4e bloc"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "15 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Tempo × 3",
+     "detail": "8 min",
+     "target": "Z3 · 151–158 bpm"
+    },
+    {
+     "label": "Récupération",
+     "detail": "2 min entre chaque",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -454,6 +814,41 @@
      10,
      1
     ]
+   ],
+   "goal": "Mémoriser l'allure du 10 km en moins d'1 h.",
+   "why": "Courir plusieurs fois 1 km à l'allure visée apprend au corps et à la tête ce que représente 5:50/km. C'est la séance la plus spécifique du 10 km.",
+   "how": [
+    "Échauffe-toi vraiment : les 15 min en Z2 préparent les jambes à l'allure.",
+    "Sur chaque fraction, cale-toi à 5:45–5:50/km dès les 200 premiers mètres, puis tiens-la sans accélérer.",
+    "La dernière fraction doit être aussi rapide que la première, pas plus.",
+    "Pendant la récupération, trottine ou marche : la FC doit redescendre sous 140 bpm."
+   ],
+   "success": [
+    "Toutes les fractions dans 5:45–5:50/km",
+    "Écart de moins de 5 s/km entre la plus rapide et la plus lente",
+    "Tu aurais pu faire une fraction de plus"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "15 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Fractions × 5",
+     "detail": "1 km",
+     "target": "5:45–5:50/km (Z4)"
+    },
+    {
+     "label": "Récupération",
+     "detail": "2 min entre chaque",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -464,7 +859,41 @@
    "name": "Renfo trail",
    "min": 35,
    "info": "Gainage, fentes, mollets",
-   "kind": "strength"
+   "kind": "strength",
+   "goal": "Renforcer les muscles et les tendons qui encaissent le trail.",
+   "why": "Un corps plus fort protège des blessures (genoux, chevilles, tendons d'Achille) et tient mieux en descente. 30 minutes par semaine suffisent pour faire une vraie différence.",
+   "how": [
+    "Mouvements lents et contrôlés plutôt que rapides.",
+    "Genou aligné avec le pied sur les squats et les fentes.",
+    "Gainage : dos droit, respiration normale, sans bloquer."
+   ],
+   "success": [
+    "Les 3 tours sans perte de qualité",
+    "Ressenti autour de 5–6/10",
+    "Aucune douleur articulaire"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "5 min",
+     "target": "Mobilité chevilles, hanches, montées de genoux"
+    },
+    {
+     "label": "Circuit × 3",
+     "detail": "45 s d'effort / 15 s de transition",
+     "target": "Squats · fentes alternées · montées de marche · mollets sur une jambe · gainage face · gainage latéral · pont fessier une jambe · équilibre yeux fermés"
+    },
+    {
+     "label": "Récupération",
+     "detail": "1 min entre les tours",
+     "target": "Respiration calme"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Étirements doux mollets, quadriceps, fessiers"
+    }
+   ]
   },
   {
    "day": "2027-01-16",
@@ -488,6 +917,35 @@
      5,
      1
     ]
+   ],
+   "goal": "Construire ton endurance de base sans te fatiguer.",
+   "why": "C'est en restant vraiment facile que ton cœur et tes muscles apprennent à utiliser l'oxygène plus efficacement. C'est le socle de tout le reste, du 10 km au NTMF.",
+   "how": [
+    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
+    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
+    "Tu dois pouvoir parler en phrases complètes du début à la fin."
+   ],
+   "success": [
+    "FC moyenne autour de 145 bpm",
+    "Moins de 5 min au-dessus de 150 bpm",
+    "Tu finis en te disant que tu aurais pu continuer"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Endurance",
+     "detail": "25 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -512,6 +970,36 @@
      5,
      1
     ]
+   ],
+   "goal": "Habituer le corps aux longues durées et au dénivelé du NTMF.",
+   "why": "La sortie longue est la séance la plus importante de la préparation trail. Elle renforce l'endurance, les tendons et la tête, et t'apprend à gérer l'eau et l'alimentation.",
+   "how": [
+    "Choisis un parcours vallonné (Mont Noir, Mont des Cats, Mont Kemmel).",
+    "Marche active dans les montées raides, cours sur le plat et les descentes douces.",
+    "Bois toutes les 15–20 min, même sans soif. Au-delà de 1h15, prends quelque chose à manger.",
+    "Reste en Z2 même si l'allure te semble très lente."
+   ],
+   "success": [
+    "Durée prévue tenue sans craquer sur la fin",
+    "Moins de 10 % du temps au-dessus de 150 bpm (hors côtes très raides)",
+    "Pas de douleur articulaire le lendemain"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Sortie longue",
+     "detail": "90 min",
+     "target": "Z2 · 143–150 bpm · marche en côte"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -536,6 +1024,36 @@
      5,
      1
     ]
+   ],
+   "goal": "Récupérer de la sortie longue de la veille, sur un parcours vallonné.",
+   "why": "Courir fatigué et facile habitue le corps à enchaîner, exactement comme au NTMF où la fin de course se fait sur des jambes lourdes.",
+   "how": [
+    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
+    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
+    "Tu dois pouvoir parler en phrases complètes du début à la fin.",
+    "Marche dans toutes les côtes raides, sans hésiter."
+   ],
+   "success": [
+    "FC moyenne autour de 145 bpm",
+    "Moins de 5 min au-dessus de 150 bpm",
+    "Tu finis en te disant que tu aurais pu continuer"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Endurance",
+     "detail": "35 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -560,6 +1078,35 @@
      5,
      1
     ]
+   ],
+   "goal": "Construire ton endurance de base sans te fatiguer.",
+   "why": "C'est en restant vraiment facile que ton cœur et tes muscles apprennent à utiliser l'oxygène plus efficacement. C'est le socle de tout le reste, du 10 km au NTMF.",
+   "how": [
+    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
+    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
+    "Tu dois pouvoir parler en phrases complètes du début à la fin."
+   ],
+   "success": [
+    "FC moyenne autour de 145 bpm",
+    "Moins de 5 min au-dessus de 150 bpm",
+    "Tu finis en te disant que tu aurais pu continuer"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Endurance",
+     "detail": "30 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -570,7 +1117,41 @@
    "name": "Renfo trail",
    "min": 35,
    "info": "Gainage, fentes, mollets",
-   "kind": "strength"
+   "kind": "strength",
+   "goal": "Renforcer les muscles et les tendons qui encaissent le trail.",
+   "why": "Un corps plus fort protège des blessures (genoux, chevilles, tendons d'Achille) et tient mieux en descente. 30 minutes par semaine suffisent pour faire une vraie différence.",
+   "how": [
+    "Mouvements lents et contrôlés plutôt que rapides.",
+    "Genou aligné avec le pied sur les squats et les fentes.",
+    "Gainage : dos droit, respiration normale, sans bloquer."
+   ],
+   "success": [
+    "Les 3 tours sans perte de qualité",
+    "Ressenti autour de 5–6/10",
+    "Aucune douleur articulaire"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "5 min",
+     "target": "Mobilité chevilles, hanches, montées de genoux"
+    },
+    {
+     "label": "Circuit × 3",
+     "detail": "45 s d'effort / 15 s de transition",
+     "target": "Squats · fentes alternées · montées de marche · mollets sur une jambe · gainage face · gainage latéral · pont fessier une jambe · équilibre yeux fermés"
+    },
+    {
+     "label": "Récupération",
+     "detail": "1 min entre les tours",
+     "target": "Respiration calme"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Étirements doux mollets, quadriceps, fessiers"
+    }
+   ]
   },
   {
    "day": "2027-01-21",
@@ -614,6 +1195,41 @@
      10,
      1
     ]
+   ],
+   "goal": "Tenir l'allure du 10 km sur des distances plus longues.",
+   "why": "Des fractions plus longues habituent à tenir l'allure quand la fatigue arrive. Essaie de la sentir sans regarder la montre en permanence.",
+   "how": [
+    "Échauffe-toi vraiment : les 15 min en Z2 préparent les jambes à l'allure.",
+    "Sur chaque fraction, cale-toi à 5:48–5:52/km dès les 200 premiers mètres, puis tiens-la sans accélérer.",
+    "La dernière fraction doit être aussi rapide que la première, pas plus.",
+    "Pendant la récupération, trottine ou marche : la FC doit redescendre sous 140 bpm."
+   ],
+   "success": [
+    "Toutes les fractions dans 5:48–5:52/km",
+    "Écart de moins de 5 s/km entre la plus rapide et la plus lente",
+    "Tu aurais pu faire une fraction de plus"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "15 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Fractions × 3",
+     "detail": "2 km",
+     "target": "5:48–5:52/km (Z4)"
+    },
+    {
+     "label": "Récupération",
+     "detail": "3 min entre chaque",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -650,6 +1266,41 @@
      10,
      1
     ]
+   ],
+   "goal": "Valider l'allure de course, avec de la réserve.",
+   "why": "Dernier rappel une semaine avant la course : 6 km à l'allure cible, pour arriver confiant sans te fatiguer.",
+   "how": [
+    "Échauffe-toi vraiment : les 15 min en Z2 préparent les jambes à l'allure.",
+    "Sur chaque fraction, cale-toi à 5:50–5:55/km dès les 200 premiers mètres, puis tiens-la sans accélérer.",
+    "La dernière fraction doit être aussi rapide que la première, pas plus.",
+    "Pendant la récupération, trottine ou marche : la FC doit redescendre sous 140 bpm."
+   ],
+   "success": [
+    "Toutes les fractions dans 5:50–5:55/km",
+    "Écart de moins de 5 s/km entre la plus rapide et la plus lente",
+    "Tu aurais pu faire une fraction de plus"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "15 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Fractions × 2",
+     "detail": "3 km",
+     "target": "5:50–5:55/km (Z4)"
+    },
+    {
+     "label": "Récupération",
+     "detail": "3 min entre chaque",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -706,6 +1357,44 @@
      2,
      1
     ]
+   ],
+   "goal": "Réveiller les jambes deux jours avant la course.",
+   "why": "Un footing court avec quelques accélérations garde les jambes vives sans fatigue. On arrive frais le jour J.",
+   "how": [
+    "Tout reste très facile, sauf les 4 accélérations.",
+    "Accélérations : 20 s progressives jusqu'à l'allure du 10 km ou un peu plus vite, relâché.",
+    "Pas de renfo cette semaine."
+   ],
+   "success": [
+    "Tu finis avec l'envie de courir",
+    "Aucune fatigue"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Endurance",
+     "detail": "15 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Accélérations × 4",
+     "detail": "20 s",
+     "target": "Allure 10 km, relâché"
+    },
+    {
+     "label": "Récupération",
+     "detail": "1 min entre chaque",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "2 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   },
   {
@@ -716,7 +1405,43 @@
    "name": "10 km du Ravensberg",
    "min": 60,
    "info": "Objectif < 1 h · 5:50/km",
-   "kind": "race"
+   "kind": "race",
+   "goal": "Passer sous la barre de l'heure (5:50–5:55/km).",
+   "why": "C'est l'aboutissement des 5 semaines de travail spécifique. Une course bien gérée se gagne dans la deuxième moitié.",
+   "how": [
+    "Veille : repas habituel, coucher tôt. Matin : petit-déjeuner 3 h avant (vers 7h).",
+    "Échauffement : 10 min de footing facile + 3 accélérations, 20 min avant le départ.",
+    "Km 1–2 : 5:55/km, ne te laisse pas emporter par le départ.",
+    "Km 3–8 : 5:50/km. Dans les côtes, garde l'effort constant plutôt que l'allure.",
+    "Km 9–10 : donne tout ce qu'il te reste."
+   ],
+   "success": [
+    "Moins d'1 h",
+    "Deuxième moitié aussi rapide ou plus rapide que la première",
+    "Pas de coup de moins bien entre le 6e et le 8e km"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min + 3 accélérations",
+     "target": "Z1 · < 143 bpm puis allure course"
+    },
+    {
+     "label": "Km 1–2",
+     "detail": "2 km",
+     "target": "5:55/km"
+    },
+    {
+     "label": "Km 3–8",
+     "detail": "6 km",
+     "target": "5:50/km"
+    },
+    {
+     "label": "Km 9–10",
+     "detail": "2 km",
+     "target": "Tout ce qu'il reste"
+    }
+   ]
   },
   {
    "day": "2027-02-01",
@@ -732,6 +1457,25 @@
      35,
      1
     ]
+   ],
+   "goal": "Récupérer du 10 km.",
+   "why": "Le lendemain d'une course, un footing très lent aide les muscles à se réparer. L'allure n'a aucune importance.",
+   "how": [
+    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
+    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
+    "Tu dois pouvoir parler en phrases complètes du début à la fin."
+   ],
+   "success": [
+    "FC moyenne autour de 145 bpm",
+    "Moins de 5 min au-dessus de 150 bpm",
+    "Tu finis en te disant que tu aurais pu continuer"
+   ],
+   "blocks": [
+    {
+     "label": "Récupération",
+     "detail": "35 min",
+     "target": "Z1 · < 143 bpm"
+    }
    ]
   }
  ],
