@@ -1,9 +1,9 @@
 {
- "at": "2026-12-26T09:25:53Z",
+ "at": "2026-12-26T09:30:23Z",
  "form": {
   "day": "2026-12-26",
-  "tsb": -7,
-  "ctl": 17,
+  "tsb": -9,
+  "ctl": 18,
   "hrv": null,
   "rhr": 52
  },
@@ -38,7 +38,7 @@
   },
   {
    "w": "21/12",
-   "km": 5.8
+   "km": 12.8
   }
  ],
  "sessions": [
@@ -268,7 +268,9 @@
     "kmMax": 8,
     "ascentMin": 0,
     "note": "Boucle facile, plutôt plate"
-   }
+   },
+   "done": true,
+   "actual": "7,0 km · 7:21/km · FC moy. 148"
   },
   {
    "day": "2026-12-28",
@@ -1653,25 +1655,25 @@
   },
   {
    "d": "2026-12-26",
-   "v": 17
+   "v": 18
   }
  ],
  "lastRun": {
-  "id": "i226180347",
-  "day": "2026-12-22",
-  "hm": "06:16",
-  "name": "Footing récup Z2",
-  "km": 5.85,
-  "min": 45,
-  "pace": "7:42",
-  "hr": 146,
-  "hrMax": 159,
-  "dplus": 51,
+  "id": "i227917984",
+  "day": "2026-12-26",
+  "hm": "09:34",
+  "name": "Footing + lignes droites",
+  "km": 6.97,
+  "min": 51,
+  "pace": "7:21",
+  "hr": 148,
+  "hrMax": 165,
+  "dplus": 117,
   "zones": [
-   14,
-   13,
-   18,
-   0,
+   10,
+   21,
+   15,
+   3,
    0
   ]
  },
@@ -1692,43 +1694,43 @@
   }
  ],
  "analysis": {
-  "activityId": "i226180347",
-  "title": "Bonne reprise, mais trop haut en FC",
-  "summary": "Footing de 45 min bien construit, avec un vrai échauffement. Mais le bloc principal est à 150 bpm de moyenne, tout en haut de la Z2, et tu passes 18 min en Z3 : c'est trop pour une séance de récupération.",
+  "activityId": "i227917984",
+  "title": "Lignes droites réussies, côtes trop appuyées",
+  "summary": "Bonne séance : 7 km en 51 min, des lignes droites vives et un ressenti de 3/10. Mais le parcours vers Berthen avec 117 m de D+ t'a fait sortir de la Z2 : 15 min en Z3 et 3 min en Z4. C'est un peu mieux que mardi, avec deux fois plus de dénivelé.",
   "points": [
    {
     "tone": "good",
-    "text": "Échauffement propre : 10 min à 138 bpm, bien en Z1."
+    "text": "6 lignes droites de 20 s entre 4:11 et 5:08/km : vives et régulières, c'est exactement ce qu'on cherchait."
    },
    {
     "tone": "watch",
-    "text": "Bloc de 30 min à 7:30/km et 150 bpm de moyenne, avec un pic à 159 sur les bosses."
+    "text": "Bloc d'endurance de 25 min à 7:50/km et 150 bpm de moyenne, avec un pic à 165 dans les côtes (108 m de D+)."
    },
    {
-    "tone": "bad",
-    "text": "18 min en Z3, contre 0 à 5 visées : la récupération est moins bonne."
+    "tone": "watch",
+    "text": "Retour au calme à 147 bpm au lieu de moins de 143 : trop rapide pour faire redescendre le cœur."
    },
    {
     "tone": "good",
-    "text": "Forme à −7 : tu digères bien la sortie longue du 20/12."
+    "text": "15 min en Z3 contre 18 mardi, avec 117 m de D+ au lieu de 51 : ton cardio s'adapte déjà."
    }
   ],
   "recos": [
-   "Vise 143–147 bpm en endurance, pas 150 : garde de la marge sous le plafond de la Z2.",
-   "Dès que la FC dépasse 150 en côte, marche jusqu'en haut. Ce n'est pas un échec, c'est le plan.",
-   "Ralentir à 7:45–8:00/km sur le plat est normal pour l'instant : l'allure viendra avec le volume."
+   "Garde les côtes pour les sorties vallonnées : fais les footings sur un parcours plat.",
+   "En montée, marche dès que la FC passe 150, même au pied de la côte.",
+   "Au retour au calme, trottine très lentement ou marche jusqu'à passer sous 140 bpm."
   ],
   "next": {
    "day": "2026-12-28",
    "name": "Sortie vallonnée Z2",
-   "tip": "Sur ces 75 min vallonnées, marche toutes les montées où la FC passe 150. Pars très lentement : les 15 premières minutes doivent rester sous 145 bpm."
+   "tip": "Lundi, 75 min vallonnées : marche chaque montée dès que la FC passe 150. Vise 145 bpm de moyenne et moins de 10 min en Z3 au total. Les 15 premières minutes sous 145."
   },
-  "id": "i226180347-2026-12-26T09:25:53Z",
-  "at": "2026-12-26T09:25:53Z",
+  "id": "i227917984-2026-12-26T09:30:23Z",
+  "at": "2026-12-26T09:30:23Z",
   "run": {
-   "day": "2026-12-22",
-   "hm": "06:16",
-   "name": "Footing récup Z2"
+   "day": "2026-12-26",
+   "hm": "09:34",
+   "name": "Footing + lignes droites"
   }
  }
 }

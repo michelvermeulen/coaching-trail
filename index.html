@@ -82,7 +82,7 @@ button.item{width:100%;text-align:left;font:inherit;color:inherit;border:0}
 .close{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--card);font-size:20px}
 .close:focus-visible{outline:2px solid var(--lime)}
 .route{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:14px 14px 14px 16px;min-height:72px;color:var(--ink);text-decoration:none}.route .ic{flex:none;width:40px;height:40px;border-radius:12px;background:#C8F25A1F;display:grid;place-items:center;color:var(--lime);font-size:22px}.route .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.route b{color:var(--ink);font-size:16px;font-weight:600;line-height:1.25}.route .tx>span{font-size:13px;line-height:1.35;color:var(--mute)}.route .go{flex:none;color:var(--mute);font-size:18px}
-.alert{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--lime);border-radius:16px;padding:14px 14px 14px 16px;margin:0 0 14px}
+.alert{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--lime);border-radius:16px;padding:14px 14px 14px 16px;margin:14px 0 0}
 .alert .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--lime);color:#0E1111;display:grid;place-items:center;font-size:22px}
 .alert .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.alert .tx b{font-size:16px;line-height:1.25}.alert .tx>span{font-size:13px;color:var(--mute);line-height:1.35}
 .alert .go{flex:none;color:var(--mute);font-size:18px}
@@ -211,7 +211,7 @@ function render(d,first){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
     document.getElementById('today-date').textContent=fmt(today,{weekday:'long',day:'numeric',month:'long'});
   const races=(d.races||[{full:'NTMF 42 km',day:'2027-04-25',goal:'990 m D+'}]).map(r=>({...r,dt:parseDay(r.day)})),nx=races.find(r=>diff(r.dt,today)>=0)||races.at(-1),lf=diff(nx.dt,today);
   document.getElementById('race-left').textContent=lf>0?'J-'+lf:lf===0?'Jour J':'Couru';
-  document.getElementById('race-sub').textContent=nx.full+' · '+fmt(nx.dt,{day:'numeric',month:'long'})+(nx.hm?' · '+nx.hm:'')+' · '+nx.goal;
+  document.getElementById('race-sub').textContent=nx.full+' · '+fmt(nx.dt,{day:'numeric',month:'long'})+(nx.hm?' · '+nx.hm:'')+' · '+String(nx.goal).replace(/ /g,'\u00a0');
   const after=races.filter(r=>r!==nx&&diff(r.dt,today)>0);
   document.getElementById('race-then').textContent=after.length?'Puis '+after.map(r=>r.full+' · J-'+diff(r.dt,today)).join(', '):'';
   const PH=['var(--lime)','var(--olive)','var(--orange)','var(--gold)'];
