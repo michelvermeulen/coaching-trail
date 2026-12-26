@@ -1,11 +1,11 @@
 {
- "at": "2026-12-25T07:20:00Z",
+ "at": "2026-12-26T09:25:53Z",
  "form": {
-  "day": "2026-12-24",
-  "tsb": -12,
-  "ctl": 18,
-  "hrv": 52,
-  "rhr": 58
+  "day": "2026-12-26",
+  "tsb": -7,
+  "ctl": 17,
+  "hrv": null,
+  "rhr": 52
  },
  "km": [
   {
@@ -22,7 +22,7 @@
   },
   {
    "w": "23/11",
-   "km": 0
+   "km": 0.0
   },
   {
    "w": "30/11",
@@ -30,7 +30,7 @@
   },
   {
    "w": "7/12",
-   "km": 0
+   "km": 0.0
   },
   {
    "w": "14/12",
@@ -38,7 +38,7 @@
   },
   {
    "w": "21/12",
-   "km": 5.9
+   "km": 5.8
   }
  ],
  "sessions": [
@@ -1652,11 +1652,12 @@
    "v": 15
   },
   {
-   "d": "2026-12-24",
-   "v": 18
+   "d": "2026-12-26",
+   "v": 17
   }
  ],
  "lastRun": {
+  "id": "i226180347",
   "day": "2026-12-22",
   "hm": "06:16",
   "name": "Footing récup Z2",
@@ -1689,5 +1690,45 @@
    "hm": "10:00",
    "goal": "990 m D+"
   }
- ]
+ ],
+ "analysis": {
+  "activityId": "i226180347",
+  "title": "Bonne reprise, mais trop haut en FC",
+  "summary": "Footing de 45 min bien construit, avec un vrai échauffement. Mais le bloc principal est à 150 bpm de moyenne, tout en haut de la Z2, et tu passes 18 min en Z3 : c'est trop pour une séance de récupération.",
+  "points": [
+   {
+    "tone": "good",
+    "text": "Échauffement propre : 10 min à 138 bpm, bien en Z1."
+   },
+   {
+    "tone": "watch",
+    "text": "Bloc de 30 min à 7:30/km et 150 bpm de moyenne, avec un pic à 159 sur les bosses."
+   },
+   {
+    "tone": "bad",
+    "text": "18 min en Z3, contre 0 à 5 visées : la récupération est moins bonne."
+   },
+   {
+    "tone": "good",
+    "text": "Forme à −7 : tu digères bien la sortie longue du 20/12."
+   }
+  ],
+  "recos": [
+   "Vise 143–147 bpm en endurance, pas 150 : garde de la marge sous le plafond de la Z2.",
+   "Dès que la FC dépasse 150 en côte, marche jusqu'en haut. Ce n'est pas un échec, c'est le plan.",
+   "Ralentir à 7:45–8:00/km sur le plat est normal pour l'instant : l'allure viendra avec le volume."
+  ],
+  "next": {
+   "day": "2026-12-28",
+   "name": "Sortie vallonnée Z2",
+   "tip": "Sur ces 75 min vallonnées, marche toutes les montées où la FC passe 150. Pars très lentement : les 15 premières minutes doivent rester sous 145 bpm."
+  },
+  "id": "i226180347-2026-12-26T09:25:53Z",
+  "at": "2026-12-26T09:25:53Z",
+  "run": {
+   "day": "2026-12-22",
+   "hm": "06:16",
+   "name": "Footing récup Z2"
+  }
+ }
 }

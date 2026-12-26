@@ -82,6 +82,14 @@ button.item{width:100%;text-align:left;font:inherit;color:inherit;border:0}
 .close{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--card);font-size:20px}
 .close:focus-visible{outline:2px solid var(--lime)}
 .route{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:14px 14px 14px 16px;min-height:72px;color:var(--ink);text-decoration:none}.route .ic{flex:none;width:40px;height:40px;border-radius:12px;background:#C8F25A1F;display:grid;place-items:center;color:var(--lime);font-size:22px}.route .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.route b{color:var(--ink);font-size:16px;font-weight:600;line-height:1.25}.route .tx>span{font-size:13px;line-height:1.35;color:var(--mute)}.route .go{flex:none;color:var(--mute);font-size:18px}
+.alert{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--lime);border-radius:16px;padding:14px 14px 14px 16px;margin:0 0 14px}
+.alert .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--lime);color:#0E1111;display:grid;place-items:center;font-size:22px}
+.alert .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.alert .tx b{font-size:16px;line-height:1.25}.alert .tx>span{font-size:13px;color:var(--mute);line-height:1.35}
+.alert .go{flex:none;color:var(--mute);font-size:18px}
+.acard{display:block;width:100%;text-align:left;color:var(--ink)}.acard .sum{margin:6px 0 0;color:var(--mute);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pts{list-style:none;margin:0;padding:0!important}.pts li{display:flex;gap:10px;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.pts li:last-child{border-bottom:0}.pts li i{flex:none;font-size:20px;margin-top:1px}
+.tip{background:var(--card);border-left:3px solid var(--lime);border-radius:4px 14px 14px 4px;padding:12px 14px;margin-top:14px}.tip b{display:flex;align-items:center;gap:6px;color:var(--lime);font-size:13px;margin-bottom:4px}
+nav a{position:relative}nav a .dot{position:absolute;top:8px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--orange);border:2px solid var(--card)}
 .done-tag{display:inline-flex;align-items:center;gap:6px;background:#C8F25A22;color:var(--lime);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;margin-top:8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px calc(10px + env(safe-area-inset-bottom))}
 nav a{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
@@ -92,6 +100,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 <main>
 <section id="v-today">
   <div class="top"><div><div class="mute small" id="today-date"></div><h1>Aujourd'hui</h1></div></div>
+  <div id="alert"></div>
   <div class="card road">
     <div class="row"><div><div class="mute small" id="race-sub"></div><div class="num" id="race-left"></div></div><i class="ph-fill ph-flag-checkered flag" aria-hidden="true"></i></div>
     <div class="weeks" id="weeks-track" role="img" aria-label="Avancement de la préparation"></div>
@@ -100,6 +109,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
   </div>
   <div class="card"><div class="row"><span class="mute small">État de forme</span><span class="mute small" id="form-date"></span></div><div class="stats" id="stats"></div></div>
   <div id="last"></div>
+  <div id="analysis"></div>
   <div id="next"></div>
   <h2><i class="ph ph-calendar-dots" aria-hidden="true"></i>À venir</h2>
   <div class="list" id="upcoming"></div>
@@ -162,11 +172,29 @@ const HOME={lat:50.80,lng:2.69,radius:10000};
 const orUrl=r=>'https://www.openrunner.com/route-search?'+new URLSearchParams({start_lat:HOME.lat,start_lng:HOME.lng,start_radius:HOME.radius,activities:r.activity,length_min:r.kmMin*1000,length_max:r.kmMax*1000,...(r.ascentMin?{ascent_min:r.ascentMin}:{}),loop_types:'loop',context:'manual'});
 const ZONEC=t=>{const m=/Z(\d)/.exec(t||'');return m?ZC[+m[1]]:'var(--olive)'};
 let SES=[],LAST=null;
+const tipFor=x=>{const n=DATA.analysis?.next;return n&&n.day===x.day&&n.name===x.name?n.tip:''};
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const TONE={good:['ph-check-circle','var(--lime)','Bien'],watch:['ph-warning-circle','var(--gold)','À surveiller'],bad:['ph-x-circle','var(--orange)','À corriger']};
+function openA(){const a=DATA.analysis;if(!a)return;LAST=document.activeElement;store.set('seenAnalysis',a.id);markAlert();
+  const nx=a.next&&SES.find(y=>y.day===a.next.day&&y.name===a.next.name),k=nx&&(KIND[nx.kind]||KIND.run);
+  document.getElementById('panel').innerHTML=`<div class="row"><span class="ic" style="background:#C8F25A22;color:var(--lime)"><i class="ph-bold ph-chat-circle-text" aria-hidden="true"></i></span><button class="close" id="sh-close" aria-label="Fermer"><i class="ph ph-x"></i></button></div>
+  <div class="mute small" style="margin-top:6px">Analyse de ta sortie · ${a.run?.day?esc(fmt(parseDay(a.run.day),{weekday:'long',day:'numeric',month:'long'})):''}${a.run?.name?' · '+esc(a.run.name):''}</div>
+  <h3 id="sh-title">${esc(a.title)}</h3><p style="margin:8px 0 0;line-height:1.5">${esc(a.summary)}</p>
+  <h4><i class="ph ph-magnifying-glass"></i>Ce que je vois</h4><ul class="pts">${(a.points||[]).map(p=>{const t=TONE[p.tone]||TONE.watch;return `<li><i class="ph-fill ${t[0]}" style="color:${t[1]}" aria-label="${t[2]}"></i><span>${esc(p.text)}</span></li>`}).join('')}</ul>
+  <h4><i class="ph ph-compass"></i>Mes recommandations</h4><ul>${(a.recos||[]).map(r=>'<li>'+esc(r)+'</li>').join('')}</ul>
+  ${nx?`<h4><i class="ph ph-arrow-right"></i>Ta prochaine séance</h4><button class="tap next" data-s="${nx.i}" style="background:${k[0]};width:100%"><div class="small">${when(nx)} · ${dur(nx.min)}</div><div class="num">${esc(nx.name)}</div><div style="margin-top:6px">${esc(a.next.tip)}</div><span class="more">Voir la séance et mes conseils <i class="ph-bold ph-caret-right"></i></span></button>`:''}`;
+  const sh=document.getElementById('sheet');sh.hidden=false;document.body.style.overflow='hidden';document.getElementById('sh-close').focus()}
+function markAlert(){const a=DATA.analysis,fresh=a&&store.get('seenAnalysis')!==a.id;
+  document.getElementById('alert').innerHTML=fresh?`<button class="tap alert" id="open-a"><span class="ic" aria-hidden="true"><i class="ph-fill ph-bell-ringing"></i></span><span class="tx"><b>Nouvelle analyse prête</b><span>${esc(a.title)}</span></span><i class="ph-bold ph-caret-right go" aria-hidden="true"></i></button>`:'';
+  const t=document.querySelector('nav a[href="#today"]');t.querySelector('.dot')?.remove();if(fresh)t.insertAdjacentHTML('beforeend','<span class="dot" aria-label="Nouvelle analyse"></span>');
+  document.title=(fresh?'(1) ':'')+'Coach trail';try{fresh?navigator.setAppBadge?.(1):navigator.clearAppBadge?.()}catch{}}
+document.addEventListener('click',e=>{if(e.target.closest('#open-a,[data-a]'))openA()});
 function openS(i){const x=SES[i];if(!x)return;const k=KIND[x.kind]||KIND.run;LAST=document.activeElement;
   document.getElementById('panel').innerHTML=`<div class="row"><span class="ic" style="background:${k[0]}22;color:${k[0]}"><i class="ph-bold ${k[1]}" aria-hidden="true"></i></span><button class="close" id="sh-close" aria-label="Fermer"><i class="ph ph-x"></i></button></div>
   <h3 id="sh-title">${esc(x.name)}</h3><div class="mute">${esc(fmt(parseDay(x.day),{weekday:'long',day:'numeric',month:'long'}))} · ${esc(x.hm)} · ${dur(x.min)} · ${k[2]}</div>
   ${x.done?`<div class="done-tag"><i class="ph-fill ph-check-circle"></i>Faite${x.actual?' · '+esc(x.actual):''}</div>`:''}
   ${x.goal?`<div class="goal"><i class="ph-fill ph-target" aria-hidden="true"></i><span>${esc(x.goal)}</span></div>`:''}
+  ${tipFor(x)?`<div class="tip"><b><i class="ph-fill ph-chat-circle-text" aria-hidden="true"></i>Conseil du coach</b>${esc(tipFor(x))}</div>`:''}
   ${x.steps?'<h4><i class="ph ph-chart-bar"></i>Profil d\'intensité</h4>'+prof(x.steps,'prof',52):''}
   ${x.blocks?'<h4><i class="ph ph-list-numbers"></i>Déroulé</h4>'+x.blocks.map(b=>`<div class="blk"><i style="background:${ZONEC(b.target)}"></i><div><b>${esc(b.label)} · ${esc(b.detail)}</b><span>${esc(b.target)}</span></div></div>`).join(''):''}
   ${x.route?`<h4><i class="ph ph-map-pin-area"></i>Où courir</h4><a class="route" href="${esc(orUrl(x.route))}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><i class="ph ph-map-trifold"></i></span><span class="tx"><b>Boucles autour de Boeschèpe</b><span>${x.route.activity===10?'Trail':'Course à pied'} · ${x.route.kmMin}–${x.route.kmMax} km${x.route.ascentMin?' · '+x.route.ascentMin+' m D+ mini':''}</span><span>Sur OpenRunner</span></span><i class="ph ph-arrow-square-out go" aria-hidden="true"></i></a>`:''}
@@ -174,11 +202,11 @@ function openS(i){const x=SES[i];if(!x)return;const k=KIND[x.kind]||KIND.run;LAS
   ${x.how?'<h4><i class="ph ph-footprints"></i>Comment la réussir</h4><ul>'+x.how.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>':''}
   ${x.success?'<h4><i class="ph ph-flag-checkered"></i>C\'est réussi si</h4><ul class="ok">'+x.success.map(h=>'<li><i class="ph-bold ph-check"></i><span>'+esc(h)+'</span></li>').join('')+'</ul>':''}`;
   const sh=document.getElementById('sheet');sh.hidden=false;document.body.style.overflow='hidden';document.getElementById('sh-close').focus()}
-function closeS(){document.getElementById('sheet').hidden=true;document.body.style.overflow='';LAST?.focus?.()}
+function closeS(){if(location.hash==='#analyse')history.replaceState(null,'','#today');document.getElementById('sheet').hidden=true;document.body.style.overflow='';LAST?.focus?.()}
 document.getElementById('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('#sh-close'))closeS()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('sheet').hidden)closeS()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t)openS(+t.dataset.s)});
-function render(d){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
+function render(d,first){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
   const ses=SES.map(x=>({...x,endMs:Date.parse(x.end)})).filter(x=>!x.done&&x.endMs>Date.now()).sort((a,b)=>a.endMs-b.endMs);
     document.getElementById('today-date').textContent=fmt(today,{weekday:'long',day:'numeric',month:'long'});
   const races=(d.races||[{full:'NTMF 42 km',day:'2027-04-25',goal:'990 m D+'}]).map(r=>({...r,dt:parseDay(r.day)})),nx=races.find(r=>diff(r.dt,today)>=0)||races.at(-1),lf=diff(nx.dt,today);
@@ -197,6 +225,9 @@ function render(d){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
     <div class="facts">${[['ph-path','Distance',String(L.km).replace('.',',')+' km'],['ph-timer','Allure',esc(L.pace)+'/km'],['ph-heartbeat','FC moy.',esc(L.hr)],['ph-mountains','D+',esc(L.dplus)+' m']].map(([i,l,v])=>`<div><span class="mute small"><i class="ph ${i}" aria-hidden="true"></i> ${l}</span><span class="num">${v}</span></div>`).join('')}</div>
     <div class="zbar" role="img" aria-label="Temps passé par zone">${(L.zones||[]).map((m,i)=>m?`<div style="flex:${m};background:${ZC[i+1]}"></div>`:'').join('')}</div>
     <div class="zl mute">${(L.zones||[]).map((m,i)=>m?`<span><i style="background:${ZC[i+1]}"></i>Z${i+1} · ${m} min</span>`:'').join('')}</div></div>`:'';
+  const A=d.analysis;
+  document.getElementById('analysis').innerHTML=A?`<button class="card tap acard" data-a><div class="row"><span class="mute small"><i class="ph ph-chat-circle-text" aria-hidden="true"></i> Analyse du coach · ${esc(fmt(new Date(A.at),{day:'numeric',month:'short'}))}</span><i class="ph ph-caret-right" style="color:var(--mute)" aria-hidden="true"></i></div><b>${esc(A.title)}</b><p class="sum">${esc(A.summary)}</p></button>`:'';
+  markAlert();
   const it=ses[0];
   if(it){const k=KIND[it.kind]||KIND.run,st=it.steps;
     document.getElementById('next').innerHTML=`<button class="tap next" data-s="${it.i}" style="background:${k[0]};width:100%" aria-label="Voir le détail : ${esc(it.name)}"><div class="row"><div><div class="small">Prochaine séance · ${when(it)}</div><div class="num">${esc(it.name)}</div><div>${dur(it.min)} · ${esc(it.info)}</div></div><i class="ph-bold ${k[1]} big" aria-label="${k[2]}"></i></div>`+
@@ -221,9 +252,12 @@ function render(d){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
   document.getElementById('band').innerHTML=Z.map(([n,hi,c])=>{const w=hi-lo;lo=hi;return `<div style="flex:${w};background:${c}">${n}</div>`}).join('');
   document.getElementById('band-lab').innerHTML='<span>120</span><span>143</span><span>150</span><span>158</span><span>167</span><span>181 bpm</span>';
   document.getElementById('updated').textContent=d.at?'Données du bilan du '+fmt(new Date(d.at),{day:'numeric',month:'long'})+'.':'';
-  show()}
+  if(first)show()}
 show();
-fetch('./data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{document.getElementById('next').innerHTML='<div class="card">Impossible de charger les données.</div>'});
+function load(first){return fetch('./data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!first&&d.at===DATA.at)return;render(d,first);if(first&&location.hash==='#analyse')openA()}).catch(()=>{if(first)document.getElementById('next').innerHTML='<div class="card">Impossible de charger les données.</div>'})}
+load(true);setInterval(()=>load(false),5*60e3);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load(false)});
+addEventListener('hashchange',()=>{if(location.hash==='#analyse')openA()});
 }
 </script>
 </body>
