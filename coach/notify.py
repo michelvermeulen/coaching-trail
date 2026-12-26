@@ -59,7 +59,7 @@ def main():
     for s in subs:
         try:
             webpush(s, json.dumps(payload, ensure_ascii=False), vapid_private_key=key,
-                    vapid_claims={"sub": SITE}, ttl=12 * 3600)
+                    vapid_claims={"sub": "https://michelvermeulen.github.io"}, ttl=12 * 3600)
             ok += 1
         except WebPushException as e:
             code = getattr(e.response, "status_code", None)
