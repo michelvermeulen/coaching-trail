@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0E1111">
 <title>Coach trail</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coach trail">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="claude:search" content="Application web de suivi d'entraînement course à pied et trail, au thème sombre avec un accent vert citron et des icônes. Trois écrans : aujourd'hui avec le chemin vers la course, la prochaine séance et son profil d'intensité ; plan sur trois semaines ; forme avec la courbe de condition, les kilomètres par semaine et les zones cardiaques. Ressemble à une app de coach sportif.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
@@ -96,6 +103,9 @@ nav a{min-height:52px;display:flex;flex-direction:column;align-items:center;just
 nav a i{font-size:22px}
 nav a[aria-current]{color:var(--lime)}
 a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.notif .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.notif button{min-height:44px;border-radius:12px;padding:0 16px;font:600 15px Inter,system-ui,sans-serif;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.notif .pri{background:var(--lime);color:#0E1111}.notif .sec{background:var(--off);color:var(--ink)}.notif p{margin:6px 0 0}.notif ol{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--mute)}.notif ol li{margin:3px 0}.notif code{color:var(--ink);font-size:13px}
+.notif textarea{width:100%;margin-top:10px;background:var(--bg);color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:8px;font:12px/1.4 ui-monospace,monospace;height:84px;resize:none}
 </style>
 <main>
 <section id="v-today">
@@ -127,6 +137,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
     <p class="mute small" style="margin:6px 0 0">Ta charge moyenne sur 6 semaines. Elle doit remonter progressivement vers 35–40 d'ici mars.</p></div>
   <div class="card"><div class="row"><b>Km par semaine</b><span class="mute small">objectif phase 1 : 25–35</span></div><div class="bars" id="bars"></div><div class="blab" id="bar-labels"></div></div>
   <div class="card"><div class="row"><b>Zones FC</b><span class="mute small">seuil 169 · max 181</span></div><div class="band" id="band"></div><div class="row mute small" id="band-lab"></div></div>
+  <div class="card notif" id="notif"></div>
   <p class="mute small" id="updated"></p>
 </section>
 </main>
@@ -258,6 +269,35 @@ function load(first){return fetch('./data.json?t='+Date.now(),{cache:'no-store'}
 load(true);setInterval(()=>load(false),5*60e3);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load(false)});
 addEventListener('hashchange',()=>{if(location.hash==='#analyse')openA()});
+
+// Notifications push : service worker + abonnement à copier dans le secret GitHub PUSH_SUBSCRIPTION.
+const VAPID='BF4nkV9q8rAFCXz1K88FXVKOtNWw0RdWcht2dKpOhcRpxvsjNobv09egoQ0bq8Sa0e2lh-uBAHevDjG6Au9q7eI';
+const PUSH_OK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const swReg=PUSH_OK?navigator.serviceWorker.register('./sw.js').catch(()=>null):Promise.resolve(null);
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.open==='analyse')load(false).then(()=>{history.replaceState(null,'','#analyse');openA()})});
+const b64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const r=atob(s+'='.repeat((4-s.length%4)%4));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function notifUI(msg){const el=document.getElementById('notif');
+  const head='<div class="row"><b><i class="ph ph-bell" aria-hidden="true"></i> Notifications</b><span class="mute small" id="notif-st"></span></div>';
+  if(!PUSH_OK){el.innerHTML=head+(IOS&&!STANDALONE?'<p class="small">Sur iPhone, ajoute d\'abord l\'app à l\'écran d\'accueil : bouton <b>Partager</b> puis <b>Sur l\'écran d\'accueil</b>. Ouvre-la ensuite depuis l\'icône et reviens ici.</p>':'<p class="small mute">Ce navigateur ne gère pas les notifications push.</p>');return}
+  if(Notification.permission==='denied'){el.innerHTML=head+'<p class="small">Les notifications sont bloquées pour cette app. Autorise-les dans les réglages du téléphone, puis reviens ici.</p>';return}
+  const reg=await swReg,sub=reg&&await reg.pushManager.getSubscription();
+  if(!sub){el.innerHTML=head+'<p class="small mute">Reçois une notification dès qu\'une nouvelle analyse de sortie est prête, même app fermée.</p><div class="btns"><button class="pri" id="n-on"><i class="ph-bold ph-bell-ringing"></i>Activer sur cet appareil</button></div>'+(msg?'<p class="small" style="color:var(--orange)">'+esc(msg)+'</p>':'');return}
+  const code=JSON.stringify(sub.toJSON()),done=store.get('pushCodeSent')===sub.endpoint;
+  el.innerHTML=head+'<p class="small"><i class="ph-fill ph-check-circle" style="color:var(--lime)"></i> Activées sur cet appareil.</p>'+
+   (done?'':'<p class="small mute">Dernière étape, à faire une seule fois :</p><ol><li>Copie le code ci-dessous.</li><li>Sur GitHub : dépôt <code>coaching-trail</code> → Settings → Secrets and variables → Actions.</li><li>Crée le secret <code>PUSH_SUBSCRIPTION</code> et colle le code.</li></ol>')+
+   '<textarea readonly aria-label="Code d\'abonnement">'+esc(code)+'</textarea><div class="btns"><button class="pri" id="n-copy"><i class="ph-bold ph-copy"></i>'+(msg==='copied'?'Copié':'Copier le code')+'</button>'+(done?'':'<button class="sec" id="n-done">C\'est fait</button>')+'<button class="sec" id="n-off">Désactiver</button></div>'}
+document.addEventListener('click',async e=>{const b=e.target.closest('#n-on,#n-copy,#n-done,#n-off');if(!b)return;
+  try{const reg=await swReg;
+    if(b.id==='n-on'){if(await Notification.requestPermission()!=='granted')return notifUI();
+      await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});return notifUI()}
+    const sub=await reg.pushManager.getSubscription();
+    if(b.id==='n-copy'){const t=document.querySelector('#notif textarea');try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}return notifUI('copied')}
+    if(b.id==='n-done'){store.set('pushCodeSent',sub.endpoint);return notifUI()}
+    if(b.id==='n-off'){await sub?.unsubscribe();return notifUI()}
+  }catch(err){notifUI("L'activation n'a pas marché : "+(err.message||err))}});
+notifUI();
 }
 </script>
 </body>
