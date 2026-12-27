@@ -276,9 +276,9 @@
    "day": "2026-12-28",
    "hm": "09:00",
    "start": "2026-12-28T08:00:00Z",
-   "end": "2026-12-28T09:15:00Z",
+   "end": "2026-12-28T09:00:00Z",
    "name": "Sortie vallonnée Z2",
-   "min": 75,
+   "min": 60,
    "info": "Z2 · 143–150 bpm",
    "kind": "run",
    "steps": [
@@ -287,7 +287,7 @@
      1
     ],
     [
-     60,
+     45,
      2
     ],
     [
@@ -317,7 +317,7 @@
     },
     {
      "label": "Endurance",
-     "detail": "60 min",
+     "detail": "45 min",
      "target": "Z2 · 143–150 bpm"
     },
     {
@@ -328,8 +328,8 @@
    ],
    "route": {
     "activity": 10,
-    "kmMin": 8,
-    "kmMax": 11,
+    "kmMin": 6,
+    "kmMax": 9,
     "ascentMin": 100,
     "note": "Boucle trail avec du dénivelé"
    }
@@ -442,10 +442,10 @@
    "day": "2027-01-03",
    "hm": "09:00",
    "start": "2027-01-03T08:00:00Z",
-   "end": "2027-01-03T09:30:00Z",
+   "end": "2027-01-03T09:15:00Z",
    "name": "Sortie longue trail",
-   "min": 90,
-   "info": "Z2 · env. 250 m D+",
+   "min": 75,
+   "info": "Z2 · env. 150 m D+",
    "kind": "run",
    "steps": [
     [
@@ -453,7 +453,7 @@
      1
     ],
     [
-     75,
+     60,
      2
     ],
     [
@@ -466,7 +466,7 @@
    "how": [
     "Choisis un parcours vallonné (Mont Noir, Mont des Cats, Mont Kemmel).",
     "Marche active dans les montées raides, cours sur le plat et les descentes douces.",
-    "Bois toutes les 15–20 min, même sans soif. Au-delà de 1h15, prends quelque chose à manger.",
+    "Bois toutes les 15–20 min, même sans soif.",
     "Reste en Z2 même si l'allure te semble très lente."
    ],
    "success": [
@@ -482,7 +482,7 @@
     },
     {
      "label": "Sortie longue",
-     "detail": "75 min",
+     "detail": "60 min",
      "target": "Z2 · 143–150 bpm · marche en côte"
     },
     {
@@ -493,8 +493,8 @@
    ],
    "route": {
     "activity": 10,
-    "kmMin": 9,
-    "kmMax": 14,
+    "kmMin": 8,
+    "kmMax": 11,
     "ascentMin": 200,
     "note": "Boucle trail avec du dénivelé"
    }
@@ -503,7 +503,68 @@
    "day": "2027-01-04",
    "hm": "09:00",
    "start": "2027-01-04T08:00:00Z",
-   "end": "2027-01-04T08:43:00Z",
+   "end": "2027-01-04T08:45:00Z",
+   "name": "Footing Z2",
+   "min": 45,
+   "info": "Z2 · 143–150 bpm",
+   "kind": "run",
+   "steps": [
+    [
+     10,
+     1
+    ],
+    [
+     30,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "goal": "Construire ton endurance de base sans te fatiguer.",
+   "why": "C'est en restant vraiment facile que ton cœur et tes muscles apprennent à utiliser l'oxygène plus efficacement. C'est le socle de tout le reste, du 10 km au NTMF.",
+   "how": [
+    "Footing facile le lendemain de la sortie longue : choisis un parcours plat.",
+    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
+    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
+    "Tu dois pouvoir parler en phrases complètes du début à la fin."
+   ],
+   "success": [
+    "FC moyenne autour de 145 bpm",
+    "Moins de 5 min au-dessus de 150 bpm",
+    "Tu finis en te disant que tu aurais pu continuer"
+   ],
+   "blocks": [
+    {
+     "label": "Échauffement",
+     "detail": "10 min",
+     "target": "Z1 · < 143 bpm"
+    },
+    {
+     "label": "Endurance",
+     "detail": "30 min",
+     "target": "Z2 · 143–150 bpm"
+    },
+    {
+     "label": "Retour au calme",
+     "detail": "5 min",
+     "target": "Z1 · < 143 bpm"
+    }
+   ],
+   "route": {
+    "activity": 21,
+    "kmMin": 5,
+    "kmMax": 8,
+    "ascentMin": 0,
+    "note": "Boucle facile, plutôt plate"
+   }
+  },
+  {
+   "day": "2027-01-05",
+   "hm": "06:00",
+   "start": "2027-01-05T05:00:00Z",
+   "end": "2027-01-05T05:43:00Z",
    "name": "Côtes courtes 8 × 45 s",
    "min": 43,
    "info": "Z5 en montée",
@@ -623,66 +684,6 @@
     "kmMax": 8,
     "ascentMin": 60,
     "note": "Boucle avec une côte de 150 m environ (6–10 %)"
-   }
-  },
-  {
-   "day": "2027-01-05",
-   "hm": "06:00",
-   "start": "2027-01-05T05:00:00Z",
-   "end": "2027-01-05T05:45:00Z",
-   "name": "Footing Z2",
-   "min": 45,
-   "info": "Z2 · 143–150 bpm",
-   "kind": "run",
-   "steps": [
-    [
-     10,
-     1
-    ],
-    [
-     30,
-     2
-    ],
-    [
-     5,
-     1
-    ]
-   ],
-   "goal": "Construire ton endurance de base sans te fatiguer.",
-   "why": "C'est en restant vraiment facile que ton cœur et tes muscles apprennent à utiliser l'oxygène plus efficacement. C'est le socle de tout le reste, du 10 km au NTMF.",
-   "how": [
-    "Pars plus lentement que tu ne le penses : la FC monte pendant les 10 premières minutes.",
-    "Si tu dépasses 150 bpm, ralentis ou marche, surtout en côte.",
-    "Tu dois pouvoir parler en phrases complètes du début à la fin."
-   ],
-   "success": [
-    "FC moyenne autour de 145 bpm",
-    "Moins de 5 min au-dessus de 150 bpm",
-    "Tu finis en te disant que tu aurais pu continuer"
-   ],
-   "blocks": [
-    {
-     "label": "Échauffement",
-     "detail": "10 min",
-     "target": "Z1 · < 143 bpm"
-    },
-    {
-     "label": "Endurance",
-     "detail": "30 min",
-     "target": "Z2 · 143–150 bpm"
-    },
-    {
-     "label": "Retour au calme",
-     "detail": "5 min",
-     "target": "Z1 · < 143 bpm"
-    }
-   ],
-   "route": {
-    "activity": 21,
-    "kmMin": 5,
-    "kmMax": 8,
-    "ascentMin": 0,
-    "note": "Boucle facile, plutôt plate"
    }
   },
   {
@@ -1723,7 +1724,7 @@
   "next": {
    "day": "2026-12-28",
    "name": "Sortie vallonnée Z2",
-   "tip": "Lundi, 75 min vallonnées : marche chaque montée dès que la FC passe 150. Vise 145 bpm de moyenne et moins de 10 min en Z3 au total. Les 15 premières minutes sous 145."
+   "tip": "Lundi, 60 min vallonnées : marche chaque montée dès que la FC passe 150. Vise 145 bpm de moyenne et moins de 10 min en Z3 au total. Les 15 premières minutes sous 145."
   },
   "id": "i227917984-2026-12-26T09:30:23Z",
   "at": "2026-12-26T09:30:23Z",
