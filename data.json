@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T12:11:42Z",
+ "at": "2026-12-28T12:15:14Z",
  "form": {
   "day": "2026-12-28",
   "tsb": -11,
@@ -1698,38 +1698,38 @@
  ],
  "analysis": {
   "activityId": "i228845457",
-  "title": "Belle maîtrise de la FC, mais séance trop longue",
-  "summary": "FC moyenne de 147 bpm sur 184 m D+ : c'est ta sortie vallonnée la mieux contrôlée du mois (159 à 167 bpm début décembre). Mais tu as couru 76 min et 10,6 km au lieu de 60 min et 6–9 km, et passé 15 min au-dessus de 150 bpm.",
+  "title": "Plan respecté, FC bien tenue, côtes encore à caler",
+  "summary": "Tu as suivi à la lettre la séance reçue sur ta montre (10 + 60 + 5 min, 10,6 km) avec une FC moyenne de 147 bpm sur 184 m D+ : ta sortie vallonnée la mieux contrôlée du mois (159 à 167 bpm début décembre). Reste à réduire les 15 min passées au-dessus de 150 bpm.",
   "points": [
    {
     "tone": "good",
-    "text": "FC moyenne 147 bpm, pile dans la cible (≈145) : sur un parcours de 184 m D+, contre 159–161 bpm sur tes sorties vallonnées des 3 et 14/12."
+    "text": "Séance suivie exactement comme reçue sur la montre : échauffement 10 min, endurance 60 min, retour au calme 5 min."
    },
    {
     "tone": "good",
-    "text": "Échauffement réussi : 10 min à 137 bpm, sous les 143. Retour au calme correct à 145 bpm."
+    "text": "FC moyenne 147 bpm, pile dans la cible (≈145) sur 184 m D+, contre 159–161 bpm sur tes sorties vallonnées des 3 et 14/12."
+   },
+   {
+    "tone": "good",
+    "text": "Échauffement réussi : 10 min à 137 bpm, sous les 143. Bloc endurance à 147 bpm de moyenne sur 60 min."
    },
    {
     "tone": "watch",
     "text": "15 min au-dessus de 150 bpm (13 en Z3, 2 en Z4, pic à 164) pour un objectif de moins de 5 min : les côtes restent le point à corriger."
-   },
-   {
-    "tone": "watch",
-    "text": "Bloc endurance de 60 min au lieu de 45 : charge de 72, ta plus grosse de la semaine, et forme à −11. La durée prévue fait partie de la séance."
    }
   ],
   "recos": [
    "En côte, passe à la marche active dès que la montre affiche 150 bpm, sans attendre le sommet.",
-   "Respecte la durée prévue : arrête le bloc endurance à 45 min même si tu te sens bien.",
-   "D'ici vendredi, pas de course : récupère, ta fatigue (ATL 29) dépasse nettement ta forme de fond (CTL 18)."
+   "Avant chaque séance, vérifie que la montre a bien la dernière version : le plan avait été raccourci à 45 min d'endurance dimanche soir.",
+   "D'ici vendredi, pas de course : récupère, ta fatigue (ATL 29) dépasse ta forme de fond (CTL 18)."
   ],
   "next": {
    "day": "2027-01-01",
    "name": "Renfo trail",
-   "tip": "Après les 76 min d'aujourd'hui, vise la qualité plutôt que la quantité : gainage, fentes et mollets lents et contrôlés. Si les cuisses sont encore lourdes des descentes, réduis le nombre de fentes plutôt que de forcer."
+   "tip": "Après 76 min vallonnées, vise la qualité plutôt que la quantité : gainage, fentes et mollets lents et contrôlés. Si les cuisses sont encore lourdes des descentes, réduis le nombre de fentes plutôt que de forcer."
   },
-  "id": "i228845457-2026-12-28T12:11:42Z",
-  "at": "2026-12-28T12:11:42Z",
+  "id": "i228845457-2026-12-28T12:15:14Z",
+  "at": "2026-12-28T12:15:14Z",
   "run": {
    "day": "2026-12-28",
    "hm": "10:45",
