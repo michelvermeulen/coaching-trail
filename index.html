@@ -30,6 +30,13 @@ h1{font-size:32px;line-height:1.05}h2{font-size:19px;margin:26px 0 10px;display:
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ic{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;flex:none;font-size:19px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wx .now{display:flex;align-items:center;gap:14px;margin-top:8px}.wx .now i{font-size:44px;color:var(--gold)}.wx .now .num{font-size:44px;line-height:1}.wx .now .lbl{display:flex;flex-direction:column;gap:2px}
+.wx .facts{margin-top:12px}.wear{display:block;width:100%;text-align:left;color:var(--ink);background:none;padding-left:0;padding-right:0;padding-bottom:0;border-radius:0;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.wear .head{display:flex;justify-content:space-between;align-items:center;gap:10px}.tband{display:inline-block;padding:3px 10px;border-radius:8px;font:700 14px 'Space Grotesk',Inter,sans-serif;color:#0E1111;white-space:nowrap}
+.wear .what{font-size:17px;font-weight:600;line-height:1.3;margin-top:8px}.wear ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:14px;line-height:1.45}.wear ul li{margin:2px 0}
+.wear .rule{margin-top:10px;font-size:13px;color:var(--mute);line-height:1.4}.wear .rule b{color:var(--orange)}
+#panel .wear .what{font-size:17px;font-weight:600;line-height:1.3;margin-top:8px}#panel .wear ul{margin:8px 0 0;color:var(--mute);font-size:14px;line-height:1.45}#panel .wear ul li{margin:2px 0;color:var(--mute)}#panel .wear .rule{font-size:13px;color:var(--mute)}
+.wearbox{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:14px}.wearbox .wear{margin:0;padding:0;border:0}
 </style>
 </head>
 <body>
@@ -111,6 +118,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 <section id="v-today">
   <div class="top"><div><div class="mute small" id="today-date"></div><h1>Aujourd'hui</h1></div></div>
   <div id="alert"></div>
+  <div id="weather"></div>
   <div class="card road">
     <div class="row"><div><div class="mute small" id="race-sub"></div><div class="num" id="race-left"></div></div><i class="ph-fill ph-flag-checkered flag" aria-hidden="true"></i></div>
     <div class="weeks" id="weeks-track" role="img" aria-label="Avancement de la préparation"></div>
@@ -205,6 +213,7 @@ function openS(i){const x=SES[i];if(!x)return;const k=KIND[x.kind]||KIND.run;LAS
   <h3 id="sh-title">${esc(x.name)}</h3><div class="mute">${esc(fmt(parseDay(x.day),{weekday:'long',day:'numeric',month:'long'}))} · ${esc(x.hm)} · ${dur(x.min)} · ${k[2]}</div>
   ${x.done?`<div class="done-tag"><i class="ph-fill ph-check-circle"></i>Faite${x.actual?' · '+esc(x.actual):''}</div>`:''}
   ${x.goal?`<div class="goal"><i class="ph-fill ph-target" aria-hidden="true"></i><span>${esc(x.goal)}</span></div>`:''}
+  ${x.kind!=='strength'&&wearHTML(x)?`<div class="wearbox"><div class="wear">${wearHTML(x)}</div></div>`:''}
   ${tipFor(x)?`<div class="tip"><b><i class="ph-fill ph-chat-circle-text" aria-hidden="true"></i>Conseil du coach</b>${esc(tipFor(x))}</div>`:''}
   ${x.steps?'<h4><i class="ph ph-chart-bar"></i>Profil d\'intensité</h4>'+prof(x.steps,'prof',52):''}
   ${x.blocks?'<h4><i class="ph ph-list-numbers"></i>Déroulé</h4>'+x.blocks.map(b=>`<div class="blk"><i style="background:${ZONEC(b.target)}"></i><div><b>${esc(b.label)} · ${esc(b.detail)}</b><span>${esc(b.target)}</span></div></div>`).join(''):''}
@@ -238,7 +247,7 @@ function render(d,first){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
     <div class="zl mute">${(L.zones||[]).map((m,i)=>m?`<span><i style="background:${ZC[i+1]}"></i>Z${i+1} · ${m} min</span>`:'').join('')}</div></div>`:'';
   const A=d.analysis;
   document.getElementById('analysis').innerHTML=A?`<button class="card tap acard" data-a><div class="row"><span class="mute small"><i class="ph ph-chat-circle-text" aria-hidden="true"></i> Analyse du coach · ${esc(fmt(new Date(A.at),{day:'numeric',month:'short'}))}</span><i class="ph ph-caret-right" style="color:var(--mute)" aria-hidden="true"></i></div><b>${esc(A.title)}</b><p class="sum">${esc(A.summary)}</p></button>`:'';
-  markAlert();
+  markAlert();renderWeather();
   const it=ses[0];
   if(it){const k=KIND[it.kind]||KIND.run,st=it.steps;
     document.getElementById('next').innerHTML=`<button class="tap next" data-s="${it.i}" style="background:${k[0]};width:100%" aria-label="Voir le détail : ${esc(it.name)}"><div class="row"><div><div class="small">Prochaine séance · ${when(it)}</div><div class="num">${esc(it.name)}</div><div>${dur(it.min)} · ${esc(it.info)}</div></div><i class="ph-bold ${k[1]} big" aria-label="${k[2]}"></i></div>`+
@@ -266,6 +275,48 @@ function render(d,first){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
   if(first)show()}
 show();
 function load(first){return fetch('./data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!first&&d.at===DATA.at)return;render(d,first);if(first&&location.hash==='#analyse')openA()}).catch(()=>{if(first)document.getElementById('next').innerHTML='<div class="card">Impossible de charger les données.</div>'})}
+
+// Météo en direct à Boeschèpe (59299) et tenue conseillée, d'après les repères du thermomètre et la règle des +10 °C.
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=50.80&longitude=2.69&timezone=Europe%2FParis&forecast_days=8&wind_speed_unit=kmh'
+ +'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,precipitation,is_day'
+ +'&hourly=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,precipitation_probability,precipitation&daily=sunrise,sunset';
+let WX=null;
+try{WX=JSON.parse(store.get('wx')||'null')}catch{}
+const WCODE=c=>c===0?['Ciel dégagé','ph-sun','ph-moon-stars']:c<=2?['Éclaircies','ph-cloud-sun','ph-cloud-moon']:c===3?['Couvert','ph-cloud','ph-cloud']:c<=48?['Brouillard','ph-cloud-fog','ph-cloud-fog']:c<=57?['Bruine','ph-cloud-rain','ph-cloud-rain']:c<=67?['Pluie','ph-cloud-rain','ph-cloud-rain']:c<=77?['Neige','ph-snowflake','ph-snowflake']:c<=82?['Averses','ph-cloud-rain','ph-cloud-rain']:c<=86?['Averses de neige','ph-cloud-snow','ph-cloud-snow']:['Orage','ph-cloud-lightning','ph-cloud-lightning'];
+const BANDS=[[10,'+ de 10 °C','#5BBF6A','T-shirt et short'],[5,'5 à 10 °C','#6FA8FF','Manches longues, short ou collant'],[0,'0 à 5 °C','#FF9A52','Base + coupe-vent, collant, gants fins'],[-99,'− de 0 °C','#FF7070','Les 3 couches, collant chaud, bonnet et gants']];
+const bandOf=t=>t>10?BANDS[0]:t>=5?BANDS[1]:t>=0?BANDS[2]:BANDS[3];
+const deg=t=>(Math.round(t)<0?'−':'')+Math.abs(Math.round(t))+'\u00a0°C';
+const hm2=t=>t?t.slice(11,16):'';
+function wxAt(day,hm){if(!WX?.hourly)return null;const h=WX.hourly,k=day+'T'+(hm||'09:00').slice(0,2)+':00',i=h.time.indexOf(k);if(i<0)return null;
+  const di=WX.daily?.time?.indexOf(day);
+  return {t:h.temperature_2m[i],feel:h.apparent_temperature[i],code:h.weather_code[i],wind:h.wind_speed_10m[i],gust:h.wind_gusts_10m[i],rain:h.precipitation_probability[i],mm:h.precipitation[i],sunrise:di>=0?WX.daily.sunrise[di]:null,sunset:di>=0?WX.daily.sunset[di]:null}}
+function wearFor(w,x){const b=bandOf(w.t),notes=[];
+  if((w.rain??0)>=40||(w.mm??0)>=0.3)notes.push(`Pluie possible (${w.rain??0} %) : ajoute une veste imperméable.`);
+  if((w.wind??0)>=20||(w.gust??0)>=40)notes.push(`Vent à ${Math.round(w.wind)} km/h${w.gust>=40?', rafales à '+Math.round(w.gust):''} : ajoute une couche coupe-vent.`);
+  if(x&&w.sunrise&&w.sunset){const st=x.day+'T'+x.hm,en=new Date(Date.parse(x.day+'T'+x.hm)+x.min*60e3),enS=x.day+'T'+String(en.getHours()).padStart(2,'0')+':'+String(en.getMinutes()).padStart(2,'0');
+    if(st<w.sunrise||enS>w.sunset)notes.push('Il fera nuit : frontale et vêtements réfléchissants.')}
+  if(x&&x.min>=75)notes.push('Sortie longue : glisse une couche légère dans ton sac pour les passages en marche.');
+  return {b,notes}}
+function wearHTML(x,inCard){const w=x?wxAt(x.day,x.hm):null;if(!w)return '';const {b,notes}=wearFor(w,x),c=WCODE(w.code);
+  return `${inCard?`<div class="head"><span class="mute small"><i class="ph ph-t-shirt" aria-hidden="true"></i> Tenue pour ta séance · ${esc(fmt(parseDay(x.day),{weekday:'short',day:'numeric'}))} · ${esc(x.hm)}</span><i class="ph ph-caret-right" style="color:var(--mute)" aria-hidden="true"></i></div><div class="small" style="margin-top:4px">${esc(x.name)}</div>`
+   :`<div class="head"><span class="mute small"><i class="ph ph-t-shirt" aria-hidden="true"></i> Tenue conseillée</span></div>`}
+  <div class="mute small" style="margin-top:6px">Au départ : ${deg(w.t)} · ressenti ${deg(w.feel)} · ${esc(c[0].toLowerCase())} · vent ${Math.round(w.wind)}\u00a0km/h</div>
+  <div style="margin-top:8px"><span class="tband" style="background:${b[2]}">${b[1]}</span></div>
+  <div class="what">${esc(b[3])}</div>
+  ${notes.length?`<ul>${notes.map(n=>'<li>'+esc(n)+'</li>').join('')}</ul>`:''}
+  <div class="rule">Règle des +10 °C : habille-toi comme s'il faisait <b>${deg(w.t+10)}</b>. Un départ un peu frais, c'est le signe que tu es bien habillé.</div>`}
+function renderWeather(){const el=document.getElementById('weather');if(!WX?.current){el.innerHTML='';return}
+  const c=WX.current,lab=WCODE(c.weather_code),nx=SES.map(x=>({...x,endMs:Date.parse(x.end)})).filter(x=>!x.done&&x.kind!=='strength'&&x.endMs>Date.now()).sort((a,b)=>a.endMs-b.endMs)[0];
+  const w=nx&&wxAt(nx.day,nx.hm);
+  el.innerHTML=`<div class="card wx"><div class="row"><span class="mute small"><i class="ph ph-map-pin" aria-hidden="true"></i> Météo à Boeschèpe · maintenant</span><span class="mute small">${esc(hm2(c.time))}</span></div>
+  <div class="now"><i class="ph-fill ${c.is_day?lab[1]:lab[2]}" aria-hidden="true"></i><span class="num">${deg(c.temperature_2m)}</span><span class="lbl"><b>${esc(lab[0])}</b><span class="mute small">Ressenti ${deg(c.apparent_temperature)}</span></span></div>
+  <div class="facts">${[['ph-wind','Vent',Math.round(c.wind_speed_10m)+' km/h'],['ph-drop','Pluie',(c.precipitation>0?String(c.precipitation).replace('.',',')+' mm':'Sèche')],['ph-moon','Nuit à',WX.daily?hm2(WX.daily.sunset[0]):'–']].map(([i,l,v])=>`<div><span class="mute small"><i class="ph ${i}" aria-hidden="true"></i> ${l}</span><b>${v}</b></div>`).join('')}</div>
+  ${w?`<button class="tap wear" data-s="${nx.i}">${wearHTML(nx,true)}</button>`:(()=>{const {b,notes}=wearFor({t:c.temperature_2m,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,mm:c.precipitation,rain:0});return `<div class="wear"><div class="head"><span class="mute small"><i class="ph ph-t-shirt" aria-hidden="true"></i> Si tu sors maintenant</span></div><div style="margin-top:8px"><span class="tband" style="background:${b[2]}">${b[1]}</span></div><div class="what">${esc(b[3])}</div>${notes.length?`<ul>${notes.map(n=>'<li>'+esc(n)+'</li>').join('')}</ul>`:''}<div class="rule">Règle des +10 °C : habille-toi comme s'il faisait <b>${deg(c.temperature_2m+10)}</b>.</div></div>`})()}</div>`}
+function loadWeather(force){if(!force&&WX?.at&&Date.now()-WX.at<15*60e3)return renderWeather();
+  fetch(WX_URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{WX={...j,at:Date.now()};store.set('wx',JSON.stringify(WX));renderWeather()}).catch(()=>renderWeather())}
+loadWeather();setInterval(()=>loadWeather(true),20*60e3);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadWeather()});
+
 load(true);setInterval(()=>load(false),5*60e3);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load(false)});
 addEventListener('hashchange',()=>{if(location.hash==='#analyse')openA()});
