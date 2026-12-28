@@ -164,7 +164,10 @@ const fmt=(d,o)=>d.toLocaleDateString('fr-FR',o);
 const dur=m=>m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min';
 const withKids=d=>{const n=diff(d,KIDS0);return n>=0&&Math.floor(n/7)%2===0};
 const today=new Date();
-const when=x=>{const d=parseDay(x.day),n=diff(d,today);return (n===0?"Aujourd'hui":n===1?'Demain':fmt(d,{weekday:'short',day:'numeric',month:'short'}))+' · '+esc(x.hm)};
+const when=x=>{const d=parseDay(x.day),n=diff(d,new Date());return n===0?"Aujourd'hui":n===1?'Demain':fmt(d,{weekday:'short',day:'numeric',month:'short'})};
+const isToday=x=>diff(parseDay(x.day),new Date())===0;
+const pending=()=>SES.filter(x=>!x.done&&diff(parseDay(x.day),new Date())>=0).sort((a,b)=>(a.day+(a.hm||'')).localeCompare(b.day+(b.hm||'')));
+const slotHm=x=>isToday(x)?String(Math.min(23,new Date().getHours()+(new Date().getMinutes()>=30?1:0))).padStart(2,'0')+':00':(x.hm||'09:00');
 const prof=(steps,cls,hmax)=>{const tot=steps.reduce((a,s)=>a+s[0],0);return `<div class="${cls}">`+steps.map(([m,z])=>`<div style="flex:${m/tot};height:${(z/5)*hmax}px;background:${ZC[z]}"></div>`).join('')+'</div>'};
 const wk=Math.min(18,Math.max(1,Math.floor(diff(today,START)/7)+1));
 
@@ -210,7 +213,7 @@ function markAlert(){const a=DATA.analysis,fresh=a&&store.get('seenAnalysis')!==
 document.addEventListener('click',e=>{if(e.target.closest('#open-a,[data-a]'))openA()});
 function openS(i){const x=SES[i];if(!x)return;const k=KIND[x.kind]||KIND.run;LAST=document.activeElement;
   document.getElementById('panel').innerHTML=`<div class="row"><span class="ic" style="background:${k[0]}22;color:${k[0]}"><i class="ph-bold ${k[1]}" aria-hidden="true"></i></span><button class="close" id="sh-close" aria-label="Fermer"><i class="ph ph-x"></i></button></div>
-  <h3 id="sh-title">${esc(x.name)}</h3><div class="mute">${esc(fmt(parseDay(x.day),{weekday:'long',day:'numeric',month:'long'}))} · ${esc(x.hm)} · ${dur(x.min)} · ${k[2]}</div>
+  <h3 id="sh-title">${esc(x.name)}</h3><div class="mute">${isToday(x)?'Séance du jour':esc(fmt(parseDay(x.day),{weekday:'long',day:'numeric',month:'long'}))} · ${dur(x.min)} · ${k[2]}</div>
   ${x.done?`<div class="done-tag"><i class="ph-fill ph-check-circle"></i>Faite${x.actual?' · '+esc(x.actual):''}</div>`:''}
   ${x.goal?`<div class="goal"><i class="ph-fill ph-target" aria-hidden="true"></i><span>${esc(x.goal)}</span></div>`:''}
   ${x.kind!=='strength'&&wearHTML(x)?`<div class="wearbox"><div class="wear">${wearHTML(x)}</div></div>`:''}
@@ -227,7 +230,7 @@ document.getElementById('sheet').addEventListener('click',e=>{if(e.target.id==='
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('sheet').hidden)closeS()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t)openS(+t.dataset.s)});
 function render(d,first){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
-  const ses=SES.map(x=>({...x,endMs:Date.parse(x.end)})).filter(x=>!x.done&&x.endMs>Date.now()).sort((a,b)=>a.endMs-b.endMs);
+  const ses=pending();
     document.getElementById('today-date').textContent=fmt(today,{weekday:'long',day:'numeric',month:'long'});
   const races=(d.races||[{full:'NTMF 42 km',day:'2027-04-25',goal:'990 m D+'}]).map(r=>({...r,dt:parseDay(r.day)})),nx=races.find(r=>diff(r.dt,today)>=0)||races.at(-1),lf=diff(nx.dt,today);
   document.getElementById('race-left').textContent=lf>0?'J-'+lf:lf===0?'Jour J':'Couru';
@@ -250,7 +253,7 @@ function render(d,first){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
   markAlert();renderWeather();
   const it=ses[0];
   if(it){const k=KIND[it.kind]||KIND.run,st=it.steps;
-    document.getElementById('next').innerHTML=`<button class="tap next" data-s="${it.i}" style="background:${k[0]};width:100%" aria-label="Voir le détail : ${esc(it.name)}"><div class="row"><div><div class="small">Prochaine séance · ${when(it)}</div><div class="num">${esc(it.name)}</div><div>${dur(it.min)} · ${esc(it.info)}</div></div><i class="ph-bold ${k[1]} big" aria-label="${k[2]}"></i></div>`+
+    document.getElementById('next').innerHTML=`<button class="tap next" data-s="${it.i}" style="background:${k[0]};width:100%" aria-label="Voir le détail : ${esc(it.name)}"><div class="row"><div><div class="small">${isToday(it)?'Séance du jour':'Prochaine séance · '+when(it)}</div><div class="num">${esc(it.name)}</div><div>${dur(it.min)} · ${esc(it.info)}</div></div><i class="ph-bold ${k[1]} big" aria-label="${k[2]}"></i></div>`+
     (st?prof(st,'prof',52)+'<div class="zl">'+[1,2,3,4,5].filter(z=>st.some(s=>s[1]===z)).map(z=>`<span><i style="background:${ZC[z]}"></i>Z${z}</span>`).join('')+'</div>':'<div class="small" style="margin-top:10px">Circuit ×3 : squats, fentes, montées de marche, mollets, gainage, pont fessier.</div>')+'<span class="more">Voir la séance <i class="ph-bold ph-caret-right"></i></span></button>'}
   else document.getElementById('next').innerHTML='<div class="card"><b>Bloc suivant bientôt</b><div class="mute small">Il arrive au prochain bilan du dimanche.</div></div>';
   document.getElementById('upcoming').innerHTML=ses.slice(1,8).map(x=>{const k=KIND[x.kind]||KIND.run;return `<button class="item tap" data-s="${x.i}"><span class="ic" style="background:${k[0]}22;color:${k[0]}"><i class="ph-bold ${k[1]}" aria-label="${k[2]}"></i></span><div style="flex:1"><b>${esc(x.name)}</b><span class="mute small">${when(x)} · ${dur(x.min)}</span></div>${x.steps?prof(x.steps,'mini',22):''}<i class="ph ph-caret-right" aria-hidden="true"></i></button>`}).join('')||'<p class="mute">Rien de prévu pour l\'instant.</p>';
@@ -261,7 +264,7 @@ function render(d,first){DATA=d;SES=(d.sessions||[]).map((x,i)=>({...x,i}));
   for(let w=0;w<6;w++){const days=[...Array(7)].map((_,i)=>{const t=new Date(mon);t.setDate(mon.getDate()+w*7+i);return t});
     html+=`<h2>${fmt(days[0],{day:'numeric',month:'short'})} – ${fmt(days[6],{day:'numeric',month:'short'})}</h2><div class="week">`+
     days.map(t=>{const xs=(byDay[key(t)]||[]).map(x=>SES.find(y=>y.day===x.day&&y.name===x.name&&y.hm===x.hm)||x),k=withKids(t)&&t.getDay()!==1,c=xs[0]&&KIND[xs[0].kind],dn=xs[0]?.done;
-      const tag=xs.length?'button':'div';return `<${tag} class="cell ${xs.length?'tap':''} ${k&&!xs.length?'off':''} ${dn?'done':''}" ${xs.length?`data-s="${xs[0].i}" aria-label="${esc(xs[0].name)}"`:''} ${c&&!dn?`style="background:${c[0]};color:#0E1111"`:''}>${dn?'<i class="ph-fill ph-check-circle" style="color:var(--lime)" aria-label="Faite"></i>':''}<span>${fmt(t,{weekday:'narrow'})} ${t.getDate()}</span>${xs.map(x=>`<i class="ph-bold ${KIND[x.kind][1]}" aria-label="${KIND[x.kind][2]}"></i><b>${esc(x.name)}</b><span>${esc(x.hm)}</span>`).join('')}${k&&!xs.length?'<i class="ph ph-baby-carriage" aria-label="Avec les enfants"></i>':''}</${tag}>`}).join('')+'</div>'}
+      const tag=xs.length?'button':'div';return `<${tag} class="cell ${xs.length?'tap':''} ${k&&!xs.length?'off':''} ${dn?'done':''}" ${xs.length?`data-s="${xs[0].i}" aria-label="${esc(xs[0].name)}"`:''} ${c&&!dn?`style="background:${c[0]};color:#0E1111"`:''}>${dn?'<i class="ph-fill ph-check-circle" style="color:var(--lime)" aria-label="Faite"></i>':''}<span>${fmt(t,{weekday:'narrow'})} ${t.getDate()}</span>${xs.map(x=>`<i class="ph-bold ${KIND[x.kind][1]}" aria-label="${KIND[x.kind][2]}"></i><b>${esc(x.name)}</b>`).join('')}${k&&!xs.length?'<i class="ph ph-baby-carriage" aria-label="Avec les enfants"></i>':''}</${tag}>`}).join('')+'</div>'}
   document.getElementById('weeks').innerHTML=html;
   const h=d.ctlHist||[];document.getElementById('ctl').textContent=f.ctl??'–';
   if(h.length>1){const dl=h.at(-1).v-h[0].v;document.getElementById('ctl-delta').textContent=(dl<0?'−'+(-dl):'+'+dl)+' depuis '+fmt(parseDay(h[0].d),{day:'numeric',month:'short'})}
@@ -293,12 +296,12 @@ function wxAt(day,hm){if(!WX?.hourly)return null;const h=WX.hourly,k=day+'T'+(hm
 function wearFor(w,x){const b=bandOf(w.t),notes=[];
   if((w.rain??0)>=40||(w.mm??0)>=0.3)notes.push(`Pluie possible (${w.rain??0} %) : ajoute une veste imperméable.`);
   if((w.wind??0)>=20||(w.gust??0)>=40)notes.push(`Vent à ${Math.round(w.wind)} km/h${w.gust>=40?', rafales à '+Math.round(w.gust):''} : ajoute une couche coupe-vent.`);
-  if(x&&w.sunrise&&w.sunset){const st=x.day+'T'+x.hm,en=new Date(Date.parse(x.day+'T'+x.hm)+x.min*60e3),enS=x.day+'T'+String(en.getHours()).padStart(2,'0')+':'+String(en.getMinutes()).padStart(2,'0');
+  if(x&&w.sunrise&&w.sunset){const st=x.day+'T'+slotHm(x),en=new Date(Date.parse(x.day+'T'+slotHm(x))+x.min*60e3),enS=x.day+'T'+String(en.getHours()).padStart(2,'0')+':'+String(en.getMinutes()).padStart(2,'0');
     if(st<w.sunrise||enS>w.sunset)notes.push('Il fera nuit : frontale et vêtements réfléchissants.')}
   if(x&&x.min>=75)notes.push('Sortie longue : glisse une couche légère dans ton sac pour les passages en marche.');
   return {b,notes}}
-function wearHTML(x,inCard){const w=x?wxAt(x.day,x.hm):null;if(!w)return '';const {b,notes}=wearFor(w,x),c=WCODE(w.code);
-  return `${inCard?`<div class="head"><span class="mute small"><i class="ph ph-t-shirt" aria-hidden="true"></i> Tenue pour ta séance · ${esc(fmt(parseDay(x.day),{weekday:'short',day:'numeric'}))} · ${esc(x.hm)}</span><i class="ph ph-caret-right" style="color:var(--mute)" aria-hidden="true"></i></div><div class="small" style="margin-top:4px">${esc(x.name)}</div>`
+function wearHTML(x,inCard){const w=x?wxAt(x.day,slotHm(x)):null;if(!w)return '';const {b,notes}=wearFor(w,x),c=WCODE(w.code);
+  return `${inCard?`<div class="head"><span class="mute small"><i class="ph ph-t-shirt" aria-hidden="true"></i> Tenue pour ta séance · ${isToday(x)?'du jour, si tu pars maintenant':esc(fmt(parseDay(x.day),{weekday:'short',day:'numeric'}))}</span><i class="ph ph-caret-right" style="color:var(--mute)" aria-hidden="true"></i></div><div class="small" style="margin-top:4px">${esc(x.name)}</div>`
    :`<div class="head"><span class="mute small"><i class="ph ph-t-shirt" aria-hidden="true"></i> Tenue conseillée</span></div>`}
   <div class="mute small" style="margin-top:6px">Au départ : ${deg(w.t)} · ressenti ${deg(w.feel)} · ${esc(c[0].toLowerCase())} · vent ${Math.round(w.wind)}\u00a0km/h</div>
   <div style="margin-top:8px"><span class="tband" style="background:${b[2]}">${b[1]}</span></div>
@@ -306,8 +309,8 @@ function wearHTML(x,inCard){const w=x?wxAt(x.day,x.hm):null;if(!w)return '';cons
   ${notes.length?`<ul>${notes.map(n=>'<li>'+esc(n)+'</li>').join('')}</ul>`:''}
   <div class="rule">Règle des +10 °C : habille-toi comme s'il faisait <b>${deg(w.t+10)}</b>. Un départ un peu frais, c'est le signe que tu es bien habillé.</div>`}
 function renderWeather(){const el=document.getElementById('weather');if(!WX?.current){el.innerHTML='';return}
-  const c=WX.current,lab=WCODE(c.weather_code),nx=SES.map(x=>({...x,endMs:Date.parse(x.end)})).filter(x=>!x.done&&x.kind!=='strength'&&x.endMs>Date.now()).sort((a,b)=>a.endMs-b.endMs)[0];
-  const w=nx&&wxAt(nx.day,nx.hm);
+  const c=WX.current,lab=WCODE(c.weather_code),nx=pending().filter(x=>x.kind!=='strength')[0];
+  const w=nx&&wxAt(nx.day,slotHm(nx));
   el.innerHTML=`<div class="card wx"><div class="row"><span class="mute small"><i class="ph ph-map-pin" aria-hidden="true"></i> Météo à Boeschèpe · maintenant</span><span class="mute small">${esc(hm2(c.time))}</span></div>
   <div class="now"><i class="ph-fill ${c.is_day?lab[1]:lab[2]}" aria-hidden="true"></i><span class="num">${deg(c.temperature_2m)}</span><span class="lbl"><b>${esc(lab[0])}</b><span class="mute small">Ressenti ${deg(c.apparent_temperature)}</span></span></div>
   <div class="facts">${[['ph-wind','Vent',Math.round(c.wind_speed_10m)+' km/h'],['ph-drop','Pluie',(c.precipitation>0?String(c.precipitation).replace('.',',')+' mm':'Sèche')],['ph-moon','Nuit à',WX.daily?hm2(WX.daily.sunset[0]):'–']].map(([i,l,v])=>`<div><span class="mute small"><i class="ph ${i}" aria-hidden="true"></i> ${l}</span><b>${v}</b></div>`).join('')}</div>
