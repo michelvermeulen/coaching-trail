@@ -92,7 +92,13 @@ if withctl:
     lastval = lambda k: next((w[k] for w in reversed(recent) if w.get(k)), None)
     data["form"] = {"day": cur["id"], "tsb": round(cur["ctl"] - cur["atl"]), "ctl": round(cur["ctl"]),
                     "hrv": round(lastval("hrv")) if lastval("hrv") else None,
-                    "rhr": round(lastval("restingHR")) if lastval("restingHR") else None}
+                    "rhr": round(lastval("restingHR")) if lastval("restingHR") else None,
+                    "atl": round(cur["atl"])}
+    # Moyennes habituelles sur 30 jours, pour comparer la valeur du jour
+    base = [w for w in well if (today - dt.timedelta(days=30)).isoformat() <= w["id"] < today.isoformat()]
+    for k, out in (("restingHR", "rhrAvg"), ("hrv", "hrvAvg")):
+        vals = [w[k] for w in base if w.get(k)]
+        data["form"][out] = round(sum(vals) / len(vals)) if len(vals) >= 5 else None
     byday = {w["id"]: w for w in withctl}
     pts = []
     for i in range(13, 0, -1):
